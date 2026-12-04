@@ -61,7 +61,7 @@ public class LoginView extends JFrame {
         JPanel panelForm = new JPanel(new GridLayout(5, 1, 0, 4));
         panelForm.setOpaque(false);
         
-        JLabel nhanTen = ViewTheme.chuPhu("Tên đăng nhập");
+        JLabel nhanTen = ViewTheme.chuPhu("Tên đăng nhập"); 
         JLabel nhanMatKhau = ViewTheme.chuPhu("Mật khẩu");
         ViewTheme.vienNhap(txtTen);
         ViewTheme.vienNhap(txtMatKhau);

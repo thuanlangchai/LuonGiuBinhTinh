@@ -348,7 +348,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
 //        }
         return pnl;
     }
-
+//
     private String tieuCua(String maBaoCao) {
         if ("congno".equals(maBaoCao)) {
             return "Thống kê doanh thu";
