@@ -41,7 +41,7 @@ public class LoginView extends JFrame {
         JPanel panelDau = new JPanel(new GridLayout(2, 1));
         panelDau.setBackground(ViewTheme.XANH);
         panelDau.setBorder(new EmptyBorder(28, 16, 28, 16));
-        JLabel nhanLogo = new JLabel("MAYDENTAL", JLabel.CENTER);
+        JLabel nhanLogo = new JLabel("LUONGIUBINHTINHDENTAL", JLabel.CENTER);
         nhanLogo.setFont(new Font("Segoe UI", Font.BOLD, 28));
         nhanLogo.setForeground(Color.WHITE);
         JLabel nhanPhu = new JLabel("Hệ thống quản lý nha khoa", JLabel.CENTER);
