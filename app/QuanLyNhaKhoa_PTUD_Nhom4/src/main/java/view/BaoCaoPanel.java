@@ -46,6 +46,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
 
     private String ma = "tongquan";
     private JTable tblThuChiHienTai;
+    private JTable tblHienTai;
 
     public BaoCaoPanel() {
         setOpaque(false);
@@ -124,57 +125,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         return pnl;
     }
 
-//    private JPanel pnlThuChi(String tieuDe) {
-//        JPanel pnl = new JPanel(new BorderLayout(0, 8));
-//        pnl.setOpaque(false);
-//        pnl.add(dau(tieuDe, false), BorderLayout.NORTH);
-//        BaoCao_Service baoCaoService = new BaoCao_Service();
-//        long tongThu = 0;
-//        long tongChi = 0;
-//        List<Object[]> rows = new ArrayList<>();
-//        int stt = 1;
-//        for (PhieuThu phieuThu : baoCaoService.danhSachPhieuThu()) {
-//            tongThu += phieuThu.getSoTien();
-//            rows.add(new Object[]{
-//                String.valueOf(stt++), phieuThu.getMaPhieuThu(), NgayUtil.fmt(phieuThu.getNgayThu()),
-//                entity.Refs.maKh(phieuThu.getKhachHang()), "", phieuThu.getLyDo(),
-//                ViewTheme.tien(phieuThu.getSoTien()), "0", "0", "0", ViewTheme.tien(phieuThu.getSoTien()),
-//                "0", "0", "0", "0", "0"
-//            });
-//        }
-//        for (PhieuChi phieuChi : baoCaoService.danhSachPhieuChi()) {
-//            tongChi += phieuChi.getSoTien();
-//            rows.add(new Object[]{
-//                String.valueOf(stt++), phieuChi.getMaPhieuChi(), NgayUtil.fmt(phieuChi.getNgayChi()),
-//                "", entity.Refs.maNcc(phieuChi.getNhaCungCap()), phieuChi.getLyDoChi(),
-//                "0", "0", "0", "0", "0",
-//                ViewTheme.tien(phieuChi.getSoTien()), "0", "0", "0", ViewTheme.tien(phieuChi.getSoTien())
-//            });
-//        }
-//        rows.add(new Object[]{"", "", "", "", "", "Tổng tiền",
-//            ViewTheme.tien(tongThu), "0", "0", "0", ViewTheme.tien(tongThu),
-//            ViewTheme.tien(tongChi), "0", "0", "0", ViewTheme.tien(tongChi)});
-//        JPanel pnlSo = new JPanel(new GridLayout(1, 3, 8, 0));
-//        pnlSo.setOpaque(false);
-//        pnlSo.add(oSo("Tổng thu", ViewTheme.tien(tongThu)));
-//        pnlSo.add(oSo("Tổng chi", ViewTheme.tien(tongChi)));
-//        pnlSo.add(oSo("Tổng (Thu - chi)", ViewTheme.tien(tongThu - tongChi)));
-//        JPanel pnlTren = new JPanel(new BorderLayout(12, 0));
-//        pnlTren.setOpaque(false);
-//        pnlTren.add(oNgay(), BorderLayout.WEST);
-//        pnlTren.add(pnlSo, BorderLayout.CENTER);
-//        String[] cot = {"#", "Mã phiếu", "Ngày", "Khách hàng", "Nhà cung cấp", "Lý do",
-//            "Thu - Tiền mặt", "Thu - Thẻ", "Thu - Chuyển khoản", "Thu - Trả góp", "Thu - Tổng",
-//            "Chi - Tiền mặt", "Chi - Thẻ", "Chi - Chuyển khoản", "Chi - Trả góp", "Chi - Tổng"};
-//        Object[][] dong = rows.toArray(new Object[0][]);
-//        JPanel pnlThan = new JPanel(new BorderLayout(0, 8));
-//        pnlThan.setOpaque(false);
-//        pnlThan.add(pnlTren, BorderLayout.NORTH);
-//        pnlThan.add(bang(cot, dong), BorderLayout.CENTER);
-//        pnlThan.add(thanhXuatThuChi(tieuDe), BorderLayout.SOUTH);
-//        pnl.add(pnlThan, BorderLayout.CENTER);
-//        return pnl;
-//    }
+
 
     private JPanel pnlThuChi(String tieuDe) {
         JPanel pnl = new JPanel(new BorderLayout(0, 8));
@@ -341,6 +292,8 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         }
         JTable tbl = new JTable(model);
         ViewTheme.trangTriBang(tbl);
+        tblHienTai = tbl;
+        
         JScrollPane scrBang = new JScrollPane(tbl);
         scrBang.setPreferredSize(new Dimension(400, 180));
         scrBang.setBorder(BorderFactory.createLineBorder(ViewTheme.VIEN));
@@ -355,41 +308,47 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         ViewTheme.nutXanh(btnIn);
         btnIn.addActionListener(e -> JOptionPane.showMessageDialog(this, "Đã chuẩn bị bản in " + tieuCua(ma) + "."));
         pnl.add(btnIn);
-        if (excel) {
-            JButton btnXuat = new JButton("Xuất excel...");
-            ViewTheme.nutXanh(btnXuat);
-            btnXuat.addActionListener(new ActionListener() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                    
-                    HoaDon hd = new HoaDon();
-                    
-                    KhachHang kh = new KhachHang();
-                    kh.setMaKH("KH-1");
-                    
-                    hd.setMaHoaDon("HD-1");
-                    hd.setNgayLap(LocalDate.now());
-                    hd.setKhachHang(kh);
-                    
-                    String filePath = "hoadon_" + hd.getMaHoaDon() + ".pdf";
-
-                    
-                    boolean success = generatehdPdf(hd, filePath);
-
-                    if (success) {
-                        JOptionPane.showMessageDialog(pnl, "Tạo hóa đơn thành công tại: " + filePath);
-                    } else {
-                        JOptionPane.showMessageDialog(pnl, "Có lỗi xảy ra khi tạo hóa đơn!", "Lỗi", JOptionPane.ERROR_MESSAGE);
-                    }
-                }
-            });
-            pnl.add(btnXuat);
+        
+        JButton btnXuatDongPdf = new JButton("Xuất PDF...");
+        ViewTheme.nutXanh(btnXuatDongPdf);
+        btnXuatDongPdf.addActionListener(e -> xuatDongDangChonPdf());
+        pnl.add(btnXuatDongPdf);
+        
+//        if (excel) {
+//            JButton btnXuat = new JButton("Xuất pdf...");
+//            ViewTheme.nutXanh(btnXuat);
+//            btnXuat.addActionListener(new ActionListener() {
+//                @Override
+//                public void actionPerformed(ActionEvent e) {
+//                    
+//                    HoaDon hd = new HoaDon();
+//                    
+//                    KhachHang kh = new KhachHang();
+//                    kh.setMaKH("KH-1");
+//                    
+//                    hd.setMaHoaDon("HD-1");
+//                    hd.setNgayLap(LocalDate.now());
+//                    hd.setKhachHang(kh);
+//                    
+//                    String filePath = "hoadon_" + hd.getMaHoaDon() + ".pdf";
+//
+//                    
+//                    boolean success = generatehdPdf(hd, filePath);
+//
+//                    if (success) {
+//                        JOptionPane.showMessageDialog(pnl, "Tạo hóa đơn thành công tại: " + filePath);
+//                    } else {
+//                        JOptionPane.showMessageDialog(pnl, "Có lỗi xảy ra khi tạo hóa đơn!", "Lỗi", JOptionPane.ERROR_MESSAGE);
+//                    }
+//                }
+//            });
+            pnl.add(btnXuatDongPdf);
             
          
-        }
+//        }
         return pnl;
     }
-
+//
     private String tieuCua(String maBaoCao) {
         if ("congno".equals(maBaoCao)) {
             return "Thống kê doanh thu";
@@ -550,7 +509,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
                         fontPath, com.itextpdf.io.font.PdfEncodings.IDENTITY_H);
                 document.setFont(font);
             } catch (Exception ignored) {
-                // Fallback về font mặc định nếu không tìm thấy file font
+                
             }
 
             String tenTieuDe = (tieuDeBaoCao != null && !tieuDeBaoCao.isBlank())
@@ -633,94 +592,147 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         }
     }
     
-    public static boolean generatehdPdf(HoaDon hd, String dest) {
-        try {
-            PdfWriter writer = new PdfWriter(dest);
-            PdfDocument pdf = new PdfDocument(writer);
-            Document document = new Document(pdf);
+	public static boolean generatehdPdf(HoaDon hd, String dest) {
 
-            String maHoaDon = (hd != null && hd.getMaHoaDon() != null) ? hd.getMaHoaDon() : "HD-MOI";
-            String ngayLapStr = (hd != null && hd.getNgayLap() != null)
-                    ? NgayUtil.fmt(hd.getNgayLap())
-                    : NgayUtil.fmt(LocalDate.now());
-            String maKhachHang = (hd != null) ? entity.Refs.maKh(hd.getKhachHang()) : "";
+		try {
 
-            
-            try {
-                String fontPath = "C:/Windows/Fonts/arial.ttf";
-                com.itextpdf.kernel.font.PdfFont font = com.itextpdf.kernel.font.PdfFontFactory.createFont(
-                        fontPath, com.itextpdf.io.font.PdfEncodings.IDENTITY_H);
-                document.setFont(font);
-            } catch (Exception ignored) {
-                
-            }
+			PdfWriter writer = new PdfWriter(dest);
 
-            document.add(new Paragraph("HOA DON DIEU TRI & DICH VU NHA KHOA")
-                    .setFontSize(18)
-                    .setTextAlignment(TextAlignment.CENTER));
+			PdfDocument pdf = new PdfDocument(writer);
 
-            document.add(new Paragraph("PHONG KHAM LUON GIU BINH TINH\n"
-                    + "Dia chi: TP. Ho Chi Minh\n"
-                    + "--------------------------------------------------------------------------------")
-                    .setFontSize(10));
+			Document document = new Document(pdf);
 
-            document.add(new Paragraph("\nMa hoa don: " + maHoaDon
-                    + "\nNgay lap: " + ngayLapStr
-                    + "\nMa khach hang: " + maKhachHang + "\n")
-                    .setFontSize(11));
+			String maHoaDon = (hd != null && hd.getMaHoaDon() != null) ? hd.getMaHoaDon() : "HD-MOI";
 
-            Table table = new Table(new float[]{1, 4, 2, 2, 2});
-            table.setWidth(UnitValue.createPercentValue(100));
+			String ngayLapStr = (hd != null && hd.getNgayLap() != null)
 
-            table.addHeaderCell(new Cell().add(new Paragraph("STT")));
-            table.addHeaderCell(new Cell().add(new Paragraph("Dich vu / Noi dung")));
-            table.addHeaderCell(new Cell().add(new Paragraph("Ngay")));
-            table.addHeaderCell(new Cell().add(new Paragraph("Bac si")));
-            table.addHeaderCell(new Cell().add(new Paragraph("Thanh tien")));
+					? NgayUtil.fmt(hd.getNgayLap())
 
-            BaoCao_Service baoCaoService = new BaoCao_Service();
-            long tongTien = 0;
-            int stt = 1;
+					: NgayUtil.fmt(LocalDate.now());
 
-            for (KeHoachDieuTri keHoach : baoCaoService.danhSachKeHoachKemChiTiet()) {
-                List<ChiTietKeHoachDieuTri> chiTietList =
-                        keHoach.getChiTiet() == null ? List.of() : keHoach.getChiTiet();
-                for (ChiTietKeHoachDieuTri ct : chiTietList) {
-                    long thanhTien = ct.getThanhTien();
-                    tongTien += thanhTien;
-                    table.addCell(String.valueOf(stt++));
-                    table.addCell(entity.Refs.maDv(ct.getDichVu()));
-                    table.addCell(NgayUtil.fmt(ct.getNgay()));
-                    table.addCell(entity.Refs.maNv(keHoach.getBacSi()));
-                    table.addCell(ViewTheme.tien(thanhTien));
-                }
-            }
+			String maKhachHang = (hd != null) ? entity.Refs.maKh(hd.getKhachHang()) : "";
 
-            if (stt == 1) {
-                table.addCell("-");
-                table.addCell("Chua co chi tiet dieu tri");
-                table.addCell(ngayLapStr);
-                table.addCell("-");
-                table.addCell(ViewTheme.tien(0));
-            }
+			try {
 
-            document.add(table);
+				String fontPath = "C:/Windows/Fonts/arial.ttf";
 
-            document.add(new Paragraph("\nTong thanh toan: " + ViewTheme.tien(tongTien) + " VND")
-                    .setFontSize(12)
-                    .setTextAlignment(TextAlignment.RIGHT));
+				com.itextpdf.kernel.font.PdfFont font = com.itextpdf.kernel.font.PdfFontFactory.createFont(
 
-            document.add(new Paragraph("\nCam on quy khach da tin tuong phong kham!")
-                    .setTextAlignment(TextAlignment.CENTER));
+						fontPath, com.itextpdf.io.font.PdfEncodings.IDENTITY_H);
 
-            document.close();
-            return true;
+				document.setFont(font);
 
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
+			} catch (Exception ignored) {
+
+			}
+
+			document.add(new Paragraph("HOA DON DIEU TRI & DICH VU NHA KHOA")
+
+					.setFontSize(18)
+
+					.setTextAlignment(TextAlignment.CENTER));
+
+			document.add(new Paragraph("PHONG KHAM LUON GIU BINH TINH\n"
+
+					+ "Dia chi: TP. Ho Chi Minh\n"
+
+					+ "--------------------------------------------------------------------------------")
+
+					.setFontSize(10));
+
+			document.add(new Paragraph("\nMa hoa don: " + maHoaDon
+
+					+ "\nNgay lap: " + ngayLapStr
+
+					+ "\nMa khach hang: " + maKhachHang + "\n")
+
+					.setFontSize(11));
+
+			Table table = new Table(new float[] { 1, 4, 2, 2, 2 });
+
+			table.setWidth(UnitValue.createPercentValue(100));
+
+			table.addHeaderCell(new Cell().add(new Paragraph("STT")));
+
+			table.addHeaderCell(new Cell().add(new Paragraph("Dich vu / Noi dung")));
+
+			table.addHeaderCell(new Cell().add(new Paragraph("Ngay")));
+
+			table.addHeaderCell(new Cell().add(new Paragraph("Bac si")));
+
+			table.addHeaderCell(new Cell().add(new Paragraph("Thanh tien")));
+
+			BaoCao_Service baoCaoService = new BaoCao_Service();
+
+			long tongTien = 0;
+
+			int stt = 1;
+
+			for (KeHoachDieuTri keHoach : baoCaoService.danhSachKeHoachKemChiTiet()) {
+
+				List<ChiTietKeHoachDieuTri> chiTietList =
+
+						keHoach.getChiTiet() == null ? List.of() : keHoach.getChiTiet();
+
+				for (ChiTietKeHoachDieuTri ct : chiTietList) {
+
+					long thanhTien = ct.getThanhTien();
+
+					tongTien += thanhTien;
+
+					table.addCell(String.valueOf(stt++));
+
+					table.addCell(entity.Refs.maDv(ct.getDichVu()));
+
+					table.addCell(NgayUtil.fmt(ct.getNgay()));
+
+					table.addCell(entity.Refs.maNv(keHoach.getBacSi()));
+
+					table.addCell(ViewTheme.tien(thanhTien));
+
+				}
+
+			}
+
+			if (stt == 1) {
+
+				table.addCell("-");
+
+				table.addCell("Chua co chi tiet dieu tri");
+
+				table.addCell(ngayLapStr);
+
+				table.addCell("-");
+
+				table.addCell(ViewTheme.tien(0));
+
+			}
+
+			document.add(table);
+
+			document.add(new Paragraph("\nTong thanh toan: " + ViewTheme.tien(tongTien) + " VND")
+
+					.setFontSize(12)
+
+					.setTextAlignment(TextAlignment.RIGHT));
+
+			document.add(new Paragraph("\nCam on quy khach da tin tuong phong kham!")
+
+					.setTextAlignment(TextAlignment.CENTER));
+
+			document.close();
+
+			return true;
+
+		} catch (Exception e) {
+
+			e.printStackTrace();
+
+			return false;
+
+		}
+
+	}
     
     
     
@@ -734,7 +746,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         btnIn.addActionListener(e ->
                 JOptionPane.showMessageDialog(this, "Đã chuẩn bị bản in " + tieuDeBaoCao + "."));
 
-        JButton btnXuatPhieu = new JButton("Xuất phiếu đang chọn...");
+        JButton btnXuatPhieu = new JButton("Xuất phiếu...");
         ViewTheme.nutXanh(btnXuatPhieu);
         btnXuatPhieu.addActionListener(e -> xuatPhieuDangChonPdf());
 
@@ -869,6 +881,113 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
                     .setFontSize(10)
                     .setTextAlignment(TextAlignment.CENTER));
 
+            document.close();
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+    
+    private void xuatDongDangChonPdf() {
+        if (tblHienTai == null) {
+            JOptionPane.showMessageDialog(this, "Không tìm thấy bảng dữ liệu.", "Thông báo", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int row = tblHienTai.getSelectedRow();
+        if (row < 0) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Vui lòng click chọn một dòng trên bảng trước khi xuất PDF.",
+                    "Chưa chọn dòng",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        int colCount = tblHienTai.getColumnCount();
+        List<String[]> duLieuDong = new ArrayList<>();
+        boolean coDuLieu = false;
+
+        for (int c = 0; c < colCount; c++) {
+            String tenCot = layGiaTriChuoi(tblHienTai.getColumnName(c));
+            String giaTri = layGiaTriChuoi(tblHienTai.getValueAt(row, c));
+            if (!giaTri.isEmpty()) {
+                coDuLieu = true;
+            }
+            duLieuDong.add(new String[]{tenCot, giaTri});
+        }
+
+        if (!coDuLieu) {
+            JOptionPane.showMessageDialog(this, "Dòng đang chọn không có dữ liệu.", "Không hợp lệ", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        
+        String maDinhDanh = colCount > 1 ? layGiaTriChuoi(tblHienTai.getValueAt(row, 1)) : "";
+        if (maDinhDanh.isEmpty()) {
+            maDinhDanh = "dong_" + (row + 1);
+        }
+        maDinhDanh = maDinhDanh.replaceAll("[^a-zA-Z0-9_-]", "_");
+
+        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
+        chooser.setSelectedFile(new java.io.File("xuat_" + ma + "_" + maDinhDanh + ".pdf"));
+
+        if (chooser.showSaveDialog(this) != javax.swing.JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+
+        String dest = chooser.getSelectedFile().getAbsolutePath();
+        if (!dest.toLowerCase().endsWith(".pdf")) {
+            dest += ".pdf";
+        }
+
+        String tieuDeFile = "CHI TIẾT " + tieuCua(ma).toUpperCase() + ")";
+        boolean thanhCong = generateDongPdf(tieuDeFile, duLieuDong, dest);
+
+        if (thanhCong) {
+            JOptionPane.showMessageDialog(this, "Xuất PDF dòng đã chọn thành công tại:\n" + dest);
+        } else {
+            JOptionPane.showMessageDialog(this, "Có lỗi xảy ra khi xuất file PDF!", "Lỗi", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    public static boolean generateDongPdf(String tieuDe, List<String[]> truongDuLieu, String dest) {
+        try {
+            PdfWriter writer = new PdfWriter(dest);
+            PdfDocument pdf = new PdfDocument(writer);
+            Document document = new Document(pdf);
+
+            try {
+                String fontPath = "C:/Windows/Fonts/arial.ttf";
+                com.itextpdf.kernel.font.PdfFont font = com.itextpdf.kernel.font.PdfFontFactory.createFont(
+                        fontPath, com.itextpdf.io.font.PdfEncodings.IDENTITY_H);
+                document.setFont(font);
+            } catch (Exception ignored) {
+            }
+
+            document.add(new Paragraph(tieuDe != null ? tieuDe : "CHI TIẾT DÒNG DỮ LIỆU")
+                    .setFontSize(16)
+                    .setTextAlignment(TextAlignment.CENTER));
+
+            document.add(new Paragraph("PHÒNG KHÁM NHA KHOA LUÔN GIỮ BÌNH TĨNH\n"
+                    + "Ngày xuất: " + NgayUtil.fmt(LocalDate.now()) + "\n"
+                    + "--------------------------------------------------------------------------------")
+                    .setFontSize(10));
+
+            Table table = new Table(new float[]{4, 8});
+            table.setWidth(UnitValue.createPercentValue(100));
+
+            table.addHeaderCell(new Cell().add(new Paragraph("Thông tin")));
+            table.addHeaderCell(new Cell().add(new Paragraph("Giá trị")));
+
+            for (String[] cap : truongDuLieu) {
+                table.addCell(new Cell().add(new Paragraph(cap[0] != null ? cap[0] : "")));
+                table.addCell(new Cell().add(new Paragraph(cap[1] != null ? cap[1] : "")));
+            }
+
+            document.add(table);
             document.close();
             return true;
         } catch (Exception e) {
