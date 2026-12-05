@@ -1,7 +1,6 @@
 package view;
 
 import entity.ChiTietKeHoachDieuTri;
-import entity.HoaDon;
 import entity.KeHoachDieuTri;
 import entity.LichHen;
 import entity.PhieuChi;
@@ -47,22 +46,22 @@ public class BaoCaoPanel extends JPanel {
         pnlThe.setBackground(ViewTheme.TRANG);
         pnlThe.setBorder(new EmptyBorder(12, 14, 12, 14));
         if ("donthuoc".equals(ma)) {
-            pnlThe.add(donThuoc(), BorderLayout.CENTER);
+            pnlThe.add(pnlDonThuoc(), BorderLayout.CENTER);
         } else if ("thuchi".equals(ma) || "thuchihangngay".equals(ma)) {
-            pnlThe.add(thuChi("thuchihangngay".equals(ma) ? "Báo cáo thu chi hàng ngày" : "Báo cáo thu chi"), BorderLayout.CENTER);
+            pnlThe.add(pnlThuChi("thuchihangngay".equals(ma) ? "Báo cáo thu chi hàng ngày" : "Báo cáo thu chi"), BorderLayout.CENTER);
         } else if ("dtdichvu".equals(ma)) {
-            pnlThe.add(doanhThuDichVu(), BorderLayout.CENTER);
+            pnlThe.add(pnlDoanhThuDichVu(), BorderLayout.CENTER);
         } else if ("dtcanhan".equals(ma)) {
-            pnlThe.add(doanhThuCaNhan(), BorderLayout.CENTER);
+            pnlThe.add(pnlDoanhThuCaNhan(), BorderLayout.CENTER);
         } else {
-            pnlThe.add(mauChung(tieuCua(ma), cotCua(ma), dongCua(ma)), BorderLayout.CENTER);
+            pnlThe.add(pnlMauChung(tieuCua(ma), cotCua(ma), dongCua(ma)), BorderLayout.CENTER);
         }
         add(pnlThe, BorderLayout.NORTH);
         revalidate();
         repaint();
     }
 
-    private JPanel donThuoc() {
+    private JPanel pnlDonThuoc() {
         JPanel pnl = new JPanel(new BorderLayout(0, 8));
         pnl.setOpaque(false);
         pnl.add(dau("Báo cáo toa thuốc", true), BorderLayout.NORTH);
@@ -109,7 +108,7 @@ public class BaoCaoPanel extends JPanel {
         return pnl;
     }
 
-    private JPanel thuChi(String tieuDe) {
+    private JPanel pnlThuChi(String tieuDe) {
         JPanel pnl = new JPanel(new BorderLayout(0, 8));
         pnl.setOpaque(false);
         pnl.add(dau(tieuDe, false), BorderLayout.NORTH);
@@ -122,7 +121,7 @@ public class BaoCaoPanel extends JPanel {
             tongThu += phieuThu.getSoTien();
             rows.add(new Object[]{
                 String.valueOf(stt++), phieuThu.getMaPhieuThu(), NgayUtil.fmt(phieuThu.getNgayThu()),
-                phieuThu.getMaKH(), "", phieuThu.getLyDo(),
+                entity.Refs.maKh(phieuThu.getKhachHang()), "", phieuThu.getLyDo(),
                 ViewTheme.tien(phieuThu.getSoTien()), "0", "0", "0", ViewTheme.tien(phieuThu.getSoTien()),
                 "0", "0", "0", "0", "0"
             });
@@ -131,7 +130,7 @@ public class BaoCaoPanel extends JPanel {
             tongChi += phieuChi.getSoTien();
             rows.add(new Object[]{
                 String.valueOf(stt++), phieuChi.getMaPhieuChi(), NgayUtil.fmt(phieuChi.getNgayChi()),
-                "", phieuChi.getMaNhaCungCap(), phieuChi.getLyDoChi(),
+                "", entity.Refs.maNcc(phieuChi.getNhaCungCap()), phieuChi.getLyDoChi(),
                 "0", "0", "0", "0", "0",
                 ViewTheme.tien(phieuChi.getSoTien()), "0", "0", "0", ViewTheme.tien(phieuChi.getSoTien())
             });
@@ -161,14 +160,14 @@ public class BaoCaoPanel extends JPanel {
         return pnl;
     }
 
-    private JPanel doanhThuDichVu() {
+    private JPanel pnlDoanhThuDichVu() {
         return baoCaoTab("Doanh thu dịch vụ",
                 new String[]{"Tổng quan", "Loại dịch vụ", "Dịch vụ"},
                 new String[]{"#", "Mã phiếu", "Ngày", "Đối tượng", "Điện thoại", "Lý do", "Loại dịch vụ", "Tổng tiền"},
                 new Object[][]{{"", "", "", "", "", "", "Tổng tiền", "0"}});
     }
 
-    private JPanel doanhThuCaNhan() {
+    private JPanel pnlDoanhThuCaNhan() {
         return baoCaoTab("Doanh thu cá nhân",
                 new String[]{"Doanh thu", "Tổng hợp", "Người làm chính", "Phụ tá", "Tư vấn", "Sale", "Telesale", "Người giới thiệu"},
                 new String[]{"#", "Mã chi nhánh", "Mã phiếu", "Ngày", "Đối tượng", "Điện thoại", "Lý do", "Người làm chính", "Phụ tá", "Tư vấn", "Sale", "Người giới thiệu", "Tổng cộng"},
@@ -214,7 +213,7 @@ public class BaoCaoPanel extends JPanel {
         return pnl;
     }
 
-    private JPanel mauChung(String tieuDe, String[] cot, Object[][] dong) {
+    private JPanel pnlMauChung(String tieuDe, String[] cot, Object[][] dong) {
         JPanel pnl = new JPanel(new BorderLayout(0, 8));
         pnl.setOpaque(false);
         pnl.add(dau(tieuDe, false), BorderLayout.NORTH);
@@ -344,7 +343,7 @@ public class BaoCaoPanel extends JPanel {
             int i = 1;
             for (LichHen lichHen : baoCaoService.danhSachLichHen()) {
                 rows.add(new Object[]{
-                    String.valueOf(i++), lichHen.getMaKH(), "", lichHen.getMaBacSi(),
+                    String.valueOf(i++), entity.Refs.maKh(lichHen.getKhachHang()), "", entity.Refs.maNv(lichHen.getBacSi()),
                     NgayUtil.fmtFull(lichHen.getBatDau()), lichHen.getTrangThai()
                 });
             }
@@ -353,11 +352,12 @@ public class BaoCaoPanel extends JPanel {
         if ("dieutri".equals(maBaoCao)) {
             List<Object[]> rows = new ArrayList<>();
             int i = 1;
-            for (KeHoachDieuTri keHoach : baoCaoService.danhSachKeHoach()) {
-                for (ChiTietKeHoachDieuTri chiTiet : baoCaoService.chiTietTheoKeHoach(keHoach.getMaKeHoach())) {
+            for (KeHoachDieuTri keHoach : baoCaoService.danhSachKeHoachKemChiTiet()) {
+                List<ChiTietKeHoachDieuTri> chiTietKeHoach = keHoach.getChiTiet() == null ? List.of() : keHoach.getChiTiet();
+                for (ChiTietKeHoachDieuTri chiTiet : chiTietKeHoach) {
                     rows.add(new Object[]{
-                        String.valueOf(i++), keHoach.getMaKH(), chiTiet.getMaDichVu(),
-                        NgayUtil.fmt(chiTiet.getNgay()), keHoach.getMaBacSi(), ViewTheme.tien(chiTiet.getThanhTien())
+                        String.valueOf(i++), entity.Refs.maKh(keHoach.getKhachHang()), entity.Refs.maDv(chiTiet.getDichVu()),
+                        NgayUtil.fmt(chiTiet.getNgay()), entity.Refs.maNv(keHoach.getBacSi()), ViewTheme.tien(chiTiet.getThanhTien())
                     });
                 }
             }
@@ -386,8 +386,8 @@ public class BaoCaoPanel extends JPanel {
         }
         if ("tongquan".equals(maBaoCao)) {
             long doanhThu = 0;
-            for (HoaDon hoaDon : baoCaoService.danhSachHoaDon()) {
-                doanhThu += hoaDon.getThanhTien();
+            for (dto.HoaDonKemThanhToan item : baoCaoService.danhSachHoaDonKemThanhToan()) {
+                doanhThu += item.getThanhToan().getThanhTien();
             }
             return new Object[][]{
                 {"1", "Lịch hẹn", String.valueOf(baoCaoService.danhSachLichHen().size()), ""},

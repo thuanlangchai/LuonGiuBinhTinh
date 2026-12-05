@@ -5,6 +5,7 @@ import entity.NhaCungCap;
 import entity.NhanVien;
 import entity.PhieuChi;
 import entity.PhieuThu;
+import entity.Refs;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -36,9 +37,9 @@ public class PhieuTienPanel extends JPanel {
 
     private final boolean laPhieuThu;
     private final DefaultTableModel model;
-    private final JTable bang;
+    private final JTable tblBang;
     private final JTextField txtTim = new ONhap("", 24);
-    private final JLabel nhanDem = new JLabel();
+    private final JLabel lblNhanDem = new JLabel();
     private final PhieuThu_Service thuSvc = new PhieuThu_Service();
     private final PhieuChi_Service chiSvc = new PhieuChi_Service();
     private final KhachHang_Service khSvc = new KhachHang_Service();
@@ -52,52 +53,52 @@ public class PhieuTienPanel extends JPanel {
                 ? new String[]{"Mã", "Ngày thu", "Mã KH", "Khách hàng", "Lý do", "Số tiền", "Hình thức thanh toán", "Trạng thái", "Bác sĩ", "Phụ tá", "Người giới thiệu", "Ngày tạo", "Người tạo"}
                 : new String[]{"Mã phiếu chi", "Nhà cung cấp", "Loại chi tiêu", "Lý do chi", "Số tiền", "Ngày chi", "Hình thức thanh toán", "Trạng thái", "Ngày tạo", "Người tạo"};
         model = ViewTheme.taoModel(cot, true, true);
-        bang = new JTable(model);
-        ViewTheme.trangTriBang(bang);
-        ViewTheme.ganThaoTac(bang, this::xuLy);
+        tblBang = new JTable(model);
+        ViewTheme.trangTriBang(tblBang);
+        ViewTheme.ganThaoTac(tblBang, this::xuLy);
 
-        JPanel panelThe = new JPanel(new BorderLayout(0, 8));
-        panelThe.setBackground(ViewTheme.TRANG);
-        panelThe.setBorder(new EmptyBorder(12, 14, 12, 14));
+        JPanel pnlThe = new JPanel(new BorderLayout(0, 8));
+        pnlThe.setBackground(ViewTheme.TRANG);
+        pnlThe.setBorder(new EmptyBorder(12, 14, 12, 14));
 
-        JLabel nhanTieuDe = ViewTheme.tieuDeTrang(laPhieuThu ? "Phiếu thu" : "Phiếu chi");
+        JLabel lblNhanTieuDe = ViewTheme.tieuDeTrang(laPhieuThu ? "Phiếu thu" : "Phiếu chi");
         JButton btnThem = new JButton(laPhieuThu ? "Thêm phiếu thu" : "Thêm phiếu chi");
         ViewTheme.nutXanh(btnThem);
         btnThem.addActionListener(e -> moForm(-1));
-        JPanel panelDau = new JPanel(new BorderLayout());
-        panelDau.setOpaque(false);
-        panelDau.add(nhanTieuDe, BorderLayout.WEST);
+        JPanel pnlDau = new JPanel(new BorderLayout());
+        pnlDau.setOpaque(false);
+        pnlDau.add(lblNhanTieuDe, BorderLayout.WEST);
         JPanel panelPhai = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         panelPhai.setOpaque(false);
         panelPhai.add(btnThem);
-        panelDau.add(panelPhai, BorderLayout.EAST);
+        pnlDau.add(panelPhai, BorderLayout.EAST);
 
         ((ONhap) txtTim).datGoiY(laPhieuThu ? "Tìm phiếu thu..." : "Tìm phiếu chi...");
         txtTim.setPreferredSize(new Dimension(360, 32));
         txtTim.addActionListener(e -> loc());
 
-        JPanel panelLoc = new JPanel(new BorderLayout(0, 8));
-        panelLoc.setBackground(ViewTheme.NEN_TIM);
-        panelLoc.setBorder(new EmptyBorder(10, 12, 10, 12));
-        panelLoc.add(ViewTheme.chuPhu("Tìm kiếm"), BorderLayout.NORTH);
-        panelLoc.add(txtTim, BorderLayout.CENTER);
+        JPanel pnlLoc = new JPanel(new BorderLayout(0, 8));
+        pnlLoc.setBackground(ViewTheme.NEN_TIM);
+        pnlLoc.setBorder(new EmptyBorder(10, 12, 10, 12));
+        pnlLoc.add(ViewTheme.chuPhu("Tìm kiếm"), BorderLayout.NORTH);
+        pnlLoc.add(txtTim, BorderLayout.CENTER);
 
-        JScrollPane scrollBang = new JScrollPane(bang);
-        scrollBang.setPreferredSize(new Dimension(400, laPhieuThu ? 180 : 140));
-        scrollBang.setBorder(BorderFactory.createLineBorder(ViewTheme.VIEN));
-        scrollBang.getViewport().setBackground(ViewTheme.TRANG);
-        nhanDem.setFont(ViewTheme.FONT_NHO);
-        nhanDem.setForeground(ViewTheme.CHU_NHAT);
+        JScrollPane scrBang = new JScrollPane(tblBang);
+        scrBang.setPreferredSize(new Dimension(400, laPhieuThu ? 180 : 140));
+        scrBang.setBorder(BorderFactory.createLineBorder(ViewTheme.VIEN));
+        scrBang.getViewport().setBackground(ViewTheme.TRANG);
+        lblNhanDem.setFont(ViewTheme.FONT_NHO);
+        lblNhanDem.setForeground(ViewTheme.CHU_NHAT);
 
-        panelThe.add(panelDau, BorderLayout.NORTH);
-        JPanel panelGiua = new JPanel(new BorderLayout(0, 8));
-        panelGiua.setOpaque(false);
-        panelGiua.add(panelLoc, BorderLayout.NORTH);
-        panelGiua.add(scrollBang, BorderLayout.CENTER);
-        panelGiua.add(nhanDem, BorderLayout.SOUTH);
-        panelThe.add(panelGiua, BorderLayout.CENTER);
+        pnlThe.add(pnlDau, BorderLayout.NORTH);
+        JPanel pnlGiua = new JPanel(new BorderLayout(0, 8));
+        pnlGiua.setOpaque(false);
+        pnlGiua.add(pnlLoc, BorderLayout.NORTH);
+        pnlGiua.add(scrBang, BorderLayout.CENTER);
+        pnlGiua.add(lblNhanDem, BorderLayout.SOUTH);
+        pnlThe.add(pnlGiua, BorderLayout.CENTER);
         setLayout(new BorderLayout());
-        add(panelThe, BorderLayout.NORTH);
+        add(pnlThe, BorderLayout.NORTH);
         taiLai();
     }
 
@@ -105,18 +106,16 @@ public class PhieuTienPanel extends JPanel {
         model.setRowCount(0);
         if (laPhieuThu) {
             for (PhieuThu phieuThu : thuSvc.findAllPhieuThu()) {
-                KhachHang khachHang = khSvc.findById(phieuThu.getMaKH());
-                NhanVien bacSi = phieuThu.getMaBacSi() == null ? null : dmSvc.findNhanVienById(phieuThu.getMaBacSi());
                 model.addRow(ViewTheme.dongBang(new Object[]{
                     phieuThu.getMaPhieuThu(),
                     NgayUtil.fmt(phieuThu.getNgayThu()),
-                    phieuThu.getMaKH(),
-                    khachHang != null ? khachHang.getHoTen() : "",
+                    entity.Refs.maKh(phieuThu.getKhachHang()),
+                    entity.Refs.tenKh(phieuThu.getKhachHang()),
                     phieuThu.getLyDo(),
                     ViewTheme.tien(phieuThu.getSoTien()),
                     phieuThu.getHinhThucThanhToan(),
                     phieuThu.getTrangThai(),
-                    bacSi != null ? bacSi.getHoTen() : "",
+                    phieuThu.getBacSi() == null ? "" : entity.Refs.tenNv(phieuThu.getBacSi()),
                     "",
                     phieuThu.getNguoiGioiThieu() == null ? "" : phieuThu.getNguoiGioiThieu(),
                     NgayUtil.fmtFull(phieuThu.getNgayTao()),
@@ -125,10 +124,9 @@ public class PhieuTienPanel extends JPanel {
             }
         } else {
             for (PhieuChi phieuChi : chiSvc.findAllPhieuChi()) {
-                NhaCungCap nhaCungCap = phieuChi.getMaNhaCungCap() == null ? null : findNcc(phieuChi.getMaNhaCungCap());
                 model.addRow(ViewTheme.dongBang(new Object[]{
                     phieuChi.getMaPhieuChi(),
-                    nhaCungCap != null ? nhaCungCap.getTenNhaCungCap() : phieuChi.getMaNhaCungCap(),
+                    entity.Refs.tenNcc(phieuChi.getNhaCungCap()),
                     phieuChi.getLoaiChiTieu(),
                     phieuChi.getLyDoChi(),
                     ViewTheme.tien(phieuChi.getSoTien()),
@@ -140,7 +138,7 @@ public class PhieuTienPanel extends JPanel {
                 }, true, true));
             }
         }
-        nhanDem.setText(ViewTheme.demDong(model.getRowCount() == 0 ? 0 : 1, model.getRowCount(), model.getRowCount()));
+        lblNhanDem.setText(ViewTheme.demDong(model.getRowCount() == 0 ? 0 : 1, model.getRowCount(), model.getRowCount()));
     }
 
     public void themPhieu(String ngayThu, String maKh, String tenKh, String lyDo, String soTien,
@@ -151,13 +149,13 @@ public class PhieuTienPanel extends JPanel {
         PhieuThu phieuThu = new PhieuThu();
         phieuThu.setMaPhieuThu(maThuMoi());
         phieuThu.setNgayThu(NgayUtil.parseDate(ngayThu) != null ? NgayUtil.parseDate(ngayThu) : LocalDate.now());
-        phieuThu.setMaKH(maKh);
+        phieuThu.setKhachHang(entity.Refs.khachHang(maKh));
         phieuThu.setLyDo(lyDo);
         phieuThu.setSoTien(parseTien(soTien));
         phieuThu.setHinhThucThanhToan(hinhThuc);
         phieuThu.setTrangThai(trangThai);
         phieuThu.setNgayTao(LocalDateTime.now());
-        phieuThu.setNguoiTao(DuLieuMau.NGUOI);
+        phieuThu.setNguoiTao(Refs.nhanVien(DuLieuMau.NGUOI));
         thuSvc.add(phieuThu);
         taiLai();
     }
@@ -165,7 +163,7 @@ public class PhieuTienPanel extends JPanel {
     private void loc() {
         String tuKhoa = txtTim.getText().trim();
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(model);
-        bang.setRowSorter(sorter);
+        tblBang.setRowSorter(sorter);
         if (tuKhoa.isEmpty()) {
             sorter.setRowFilter(null);
         } else {
@@ -204,13 +202,13 @@ public class PhieuTienPanel extends JPanel {
                 sua ? "Cập nhật phiếu" : (laPhieuThu ? "Thêm phiếu thu" : "Thêm phiếu chi"),
                 sua ? "Lưu" : "Thêm");
         if (laPhieuThu) {
-            JComboBox<String> cboKhach = hopThoai.chon("Khách hàng", true, dsKhach());
+            JComboBox<String> cmbKhach = hopThoai.chon("Khách hàng", true, dsKhach());
             JTextField txtLyDo = hopThoai.chu("Lý do", sua ? String.valueOf(model.getValueAt(hang, 5)) : "", false);
             JTextField txtTien = hopThoai.chu("Số tiền", sua ? String.valueOf(model.getValueAt(hang, 6)) : "", true);
-            JComboBox<String> cboHinhThuc = hopThoai.chon("Hình thức thanh toán", true, "Tiền mặt", "Thẻ", "Chuyển khoản");
-            JComboBox<String> cboTrangThai = hopThoai.chon("Trạng thái", false, "Đã chi trả", "Chưa chi trả");
+            JComboBox<String> cmbHinhThuc = hopThoai.chon("Hình thức thanh toán", true, "Tiền mặt", "Thẻ", "Chuyển khoản");
+            JComboBox<String> cmbTrangThai = hopThoai.chon("Trạng thái", false, "Đã chi trả", "Chưa chi trả");
             hopThoai.hien(() -> {
-                String chon = String.valueOf(cboKhach.getSelectedItem());
+                String chon = String.valueOf(cmbKhach.getSelectedItem());
                 String maKh = chon.contains(" - ") ? chon.substring(0, chon.indexOf(" - ")).trim() : chon;
                 PhieuThu phieuThu = sua ? thuSvc.findById(String.valueOf(model.getValueAt(hang, 1))) : new PhieuThu();
                 if (phieuThu == null) {
@@ -219,14 +217,14 @@ public class PhieuTienPanel extends JPanel {
                 if (!sua) {
                     phieuThu.setMaPhieuThu(maThuMoi());
                     phieuThu.setNgayTao(LocalDateTime.now());
-                    phieuThu.setNguoiTao(DuLieuMau.NGUOI);
+                    phieuThu.setNguoiTao(Refs.nhanVien(DuLieuMau.NGUOI));
                 }
                 phieuThu.setNgayThu(LocalDate.now());
-                phieuThu.setMaKH(maKh);
+                phieuThu.setKhachHang(entity.Refs.khachHang(maKh));
                 phieuThu.setLyDo(txtLyDo.getText().trim());
                 phieuThu.setSoTien(parseTien(txtTien.getText()));
-                phieuThu.setHinhThucThanhToan(String.valueOf(cboHinhThuc.getSelectedItem()));
-                phieuThu.setTrangThai(String.valueOf(cboTrangThai.getSelectedItem()));
+                phieuThu.setHinhThucThanhToan(String.valueOf(cmbHinhThuc.getSelectedItem()));
+                phieuThu.setTrangThai(String.valueOf(cmbTrangThai.getSelectedItem()));
                 if (sua) {
                     thuSvc.update(phieuThu);
                 } else if (thuSvc.add(phieuThu) == null) {
@@ -236,11 +234,11 @@ public class PhieuTienPanel extends JPanel {
                 taiLai();
             });
         } else {
-            JComboBox<String> cboNhaCungCap = hopThoai.chon("Nhà cung cấp", true, dsNcc());
-            JComboBox<String> cboLoai = hopThoai.chon("Loại chi tiêu", true, "Vật tư", "Lương", "Labo", "Mặt bằng");
+            JComboBox<String> cmbNhaCungCap = hopThoai.chon("Nhà cung cấp", true, dsNcc());
+            JComboBox<String> cmbLoai = hopThoai.chon("Loại chi tiêu", true, "Vật tư", "Lương", "Labo", "Mặt bằng");
             JTextField txtLyDo = hopThoai.chu("Lý do chi", sua ? String.valueOf(model.getValueAt(hang, 4)) : "", true);
             JTextField txtTien = hopThoai.chu("Số tiền", sua ? String.valueOf(model.getValueAt(hang, 5)) : "", true);
-            JComboBox<String> cboHinhThuc = hopThoai.chon("Phương thức thanh toán", true, "Tiền mặt", "Thẻ", "Chuyển khoản");
+            JComboBox<String> cmbHinhThuc = hopThoai.chon("Phương thức thanh toán", true, "Tiền mặt", "Thẻ", "Chuyển khoản");
             hopThoai.hien(() -> {
                 PhieuChi phieuChi = sua ? chiSvc.findById(String.valueOf(model.getValueAt(hang, 1))) : new PhieuChi();
                 if (phieuChi == null) {
@@ -249,15 +247,15 @@ public class PhieuTienPanel extends JPanel {
                 if (!sua) {
                     phieuChi.setMaPhieuChi(maChiMoi());
                     phieuChi.setNgayTao(LocalDateTime.now());
-                    phieuChi.setNguoiTao(DuLieuMau.NGUOI);
+                    phieuChi.setNguoiTao(Refs.nhanVien(DuLieuMau.NGUOI));
                 }
-                String tenNhaCungCap = String.valueOf(cboNhaCungCap.getSelectedItem());
-                phieuChi.setMaNhaCungCap(maNccTheoTen(tenNhaCungCap));
-                phieuChi.setLoaiChiTieu(String.valueOf(cboLoai.getSelectedItem()));
+                String tenNhaCungCap = String.valueOf(cmbNhaCungCap.getSelectedItem());
+                phieuChi.setNhaCungCap(entity.Refs.nhaCungCap(maNccTheoTen(tenNhaCungCap)));
+                phieuChi.setLoaiChiTieu(String.valueOf(cmbLoai.getSelectedItem()));
                 phieuChi.setLyDoChi(txtLyDo.getText().trim());
                 phieuChi.setSoTien(parseTien(txtTien.getText()));
                 phieuChi.setNgayChi(LocalDate.now());
-                phieuChi.setHinhThucThanhToan(String.valueOf(cboHinhThuc.getSelectedItem()));
+                phieuChi.setHinhThucThanhToan(String.valueOf(cmbHinhThuc.getSelectedItem()));
                 phieuChi.setTrangThai("Đã chi");
                 if (sua) {
                     chiSvc.update(phieuChi);
@@ -305,28 +303,11 @@ public class PhieuTienPanel extends JPanel {
     }
 
     private String maThuMoi() {
-        int max = 0;
-        for (PhieuThu phieuThu : thuSvc.findAllPhieuThu()) {
-            try {
-                max = Math.max(max, Integer.parseInt(phieuThu.getMaPhieuThu()));
-            } catch (Exception ignored) {
-            }
-        }
-        return String.format("%04d", max + 1);
+        return String.format("%04d", thuSvc.nextSo() + 1);
     }
 
     private String maChiMoi() {
-        int max = 0;
-        for (PhieuChi phieuChi : chiSvc.findAllPhieuChi()) {
-            String ma = phieuChi.getMaPhieuChi();
-            if (ma != null && ma.startsWith("PC")) {
-                try {
-                    max = Math.max(max, Integer.parseInt(ma.substring(2)));
-                } catch (Exception ignored) {
-                }
-            }
-        }
-        return String.format("PC%02d", max + 1);
+        return String.format("PC%02d", chiSvc.nextSo() + 1);
     }
 
     private static long parseTien(String s) {

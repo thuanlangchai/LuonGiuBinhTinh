@@ -71,7 +71,7 @@ public class KhachHangPanel extends JPanel {
         pnlthe.setBackground(ViewTheme.TRANG);
         pnlthe.setBorder(new EmptyBorder(12, 14, 12, 14));
 
-        JLabel lblTieuDe = ViewTheme.tieuDeTrang("Khách hàng");
+        JLabel tieuDe = ViewTheme.tieuDeTrang("Khách hàng");
         JButton btnXuat = new JButton("Xuất Excel");
         JButton btnToa = new JButton("Toa thuốc");
         JButton btnThem = new JButton("Thêm khách hàng");
@@ -88,7 +88,7 @@ public class KhachHangPanel extends JPanel {
 
         JPanel pnlDau = new JPanel(new BorderLayout());
         pnlDau.setOpaque(false);
-        pnlDau.add(lblTieuDe, BorderLayout.WEST);
+        pnlDau.add(tieuDe, BorderLayout.WEST);
         JPanel pnlPhai = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         pnlPhai.setOpaque(false);
         pnlPhai.add(btnXuat);
@@ -239,13 +239,13 @@ public class KhachHangPanel extends JPanel {
             nullToEmpty(kh.getDiaChi()),
             nullToEmpty(kh.getCccd()),
             nullToEmpty(kh.getGhiChu()),
-            nullToEmpty(kh.getMaNhom()),
-            nullToEmpty(kh.getMaChiNhanh()),
+            nullToEmpty(entity.Refs.maNhomKh(kh.getNhomKhachHang())),
+            nullToEmpty(entity.Refs.maCn(kh.getChiNhanh())),
             nullToEmpty(kh.getLyDoKham()),
             nullToEmpty(kh.getTienSuBenh()),
             nullToEmpty(kh.getDiUng()),
-            nullToEmpty(kh.getMaBacSi()),
-            nullToEmpty(kh.getMaTuVan()),
+            nullToEmpty(entity.Refs.maNv(kh.getBacSi())),
+            nullToEmpty(entity.Refs.maNv(kh.getTuVan())),
             String.valueOf(kh.getSoLanKham()),
             NgayUtil.fmt(kh.getLanKhamGanNhat()),
             NgayUtil.fmt(kh.getNgayTao())
@@ -406,14 +406,14 @@ public class KhachHangPanel extends JPanel {
             kh.setDiaChi(txtdiaChi.getText().trim());
             kh.setCccd(txtcccd.getText().trim());
             kh.setGhiChu(txtghi.getText().trim());
-            kh.setMaNhom(String.valueOf(cmbNhom.getSelectedItem()));
+            kh.setNhomKhachHang(entity.Refs.nhomKhach(String.valueOf(cmbNhom.getSelectedItem())));
             String cn = String.valueOf(cmbChiNhanh.getSelectedItem());
-            kh.setMaChiNhanh(cn.startsWith("CN") ? cn.split(" ")[0] : "CN1");
+            kh.setChiNhanh(entity.Refs.chiNhanh(cn.startsWith("CN") ? cn.split(" ")[0] : "CN1"));
             kh.setLyDoKham(txtlyDo.getText().trim());
             kh.setTienSuBenh(txttienSu.getText().trim());
             kh.setDiUng(txtdiUng.getText().trim());
-            kh.setMaBacSi(maTuCombo(cmbBacSi));
-            kh.setMaTuVan(maTuCombo(cmbTuVan));
+            kh.setBacSi(entity.Refs.nhanVien(maTuCombo(cmbBacSi)));
+            kh.setTuVan(entity.Refs.nhanVien(maTuCombo(cmbTuVan)));
             if (!sua) {
                 kh.setSoLanKham(0);
                 kh.setNgayTao(LocalDateTime.now());

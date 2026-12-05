@@ -3,7 +3,9 @@ package view;
 import entity.TaiKhoan;
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 import javax.swing.BorderFactory;
@@ -29,8 +31,8 @@ public class LoginView extends JFrame {
     public LoginView() {
         setTitle("Đăng nhập - Quản lý nha khoa");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(500, 550);
-        setMinimumSize(new Dimension(420, 420));
+        setSize(500, 580); 
+        setMinimumSize(new Dimension(420, 450));
         setLocationRelativeTo(null);
 
         JPanel panelGoc = new JPanel(new BorderLayout());
@@ -53,17 +55,38 @@ public class LoginView extends JFrame {
         panelThe.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(ViewTheme.VIEN),
                 new EmptyBorder(24, 28, 24, 28)));
+        
         JLabel nhanTieuDe = ViewTheme.tieuDeTrang("Đăng nhập");
-        JPanel panelForm = new JPanel(new GridLayout(4, 1, 0, 6));
+        
+        JPanel panelForm = new JPanel(new GridLayout(5, 1, 0, 4));
         panelForm.setOpaque(false);
+        
         JLabel nhanTen = ViewTheme.chuPhu("Tên đăng nhập");
         JLabel nhanMatKhau = ViewTheme.chuPhu("Mật khẩu");
         ViewTheme.vienNhap(txtTen);
         ViewTheme.vienNhap(txtMatKhau);
+        
+        JLabel lblQuenMatKhau = new JLabel("Quên mật khẩu?");
+        lblQuenMatKhau.setForeground(new Color(14, 132, 184));
+        lblQuenMatKhau.setFont(new Font("Segoe UI", Font.ITALIC, 12));
+        lblQuenMatKhau.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        lblQuenMatKhau.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                xuLyQuenMatKhau();
+            }
+        });
+        
+        JPanel panelQuenMK = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        panelQuenMK.setOpaque(false);
+        panelQuenMK.add(lblQuenMatKhau);
+
         panelForm.add(nhanTen);
         panelForm.add(txtTen);
         panelForm.add(nhanMatKhau);
         panelForm.add(txtMatKhau);
+        panelForm.add(panelQuenMK); 
+
         ViewTheme.nutChinh(btnDangNhap);
         ViewTheme.nutMau(btnThoat, new Color(232, 109, 109), Color.WHITE);
         Dimension kichThuocNut = new Dimension(160, 42);
@@ -76,7 +99,7 @@ public class LoginView extends JFrame {
 
         JPanel panelNut = new JPanel(new GridLayout(1, 2, 16, 0));
         panelNut.setOpaque(false);
-        panelNut.setBorder(new EmptyBorder(18, 0, 0, 0));
+        panelNut.setBorder(new EmptyBorder(14, 0, 0, 0));
         panelNut.add(btnDangNhap);
         panelNut.add(btnThoat);
 
@@ -131,8 +154,89 @@ public class LoginView extends JFrame {
         }.execute();
     }
 
+    
+    private void xuLyQuenMatKhau() {
+        
+        String tenDangNhap = JOptionPane.showInputDialog(this, 
+                "Vui lòng nhập Tên đăng nhập (Username) của bạn:", 
+                "Khôi phục mật khẩu", 
+                JOptionPane.QUESTION_MESSAGE);
+
+        if (tenDangNhap == null) {
+            return; 
+        }
+
+        tenDangNhap = tenDangNhap.trim();
+        if (tenDangNhap.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Tên đăng nhập không được để trống!", "Lỗi", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        
+        try {
+           
+            TaiKhoan tk = taiKhoanService.findById(tenDangNhap); 
+            
+            if (tk == null) {
+                JOptionPane.showMessageDialog(this, "Không tìm thấy tài khoản với tên đăng nhập này!", "Thất bại", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            
+            String matKhauMoi = JOptionPane.showInputDialog(this, 
+                    "Nhập mật khẩu mới cho tài khoản (" + tenDangNhap + "):", 
+                    "Đặt lại mật khẩu", 
+                    JOptionPane.QUESTION_MESSAGE);
+
+            if (matKhauMoi == null) {
+                return;
+            }
+
+            matKhauMoi = matKhauMoi.trim();
+            if (matKhauMoi.length() < 6) {
+                JOptionPane.showMessageDialog(this, "Mật khẩu mới phải có ít nhất 6 ký tự!", "Cảnh báo", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            
+            TaiKhoan newTK = new TaiKhoan();
+            newTK.setTenDangNhap(tenDangNhap);
+            newTK.setMatKhau(matKhauMoi);
+            newTK.setEmail(tk.getEmail());
+            newTK.setNhanVien(tk.getNhanVien());
+            newTK.setKichHoat(tk.isKichHoat());
+            newTK.setNgayTao(tk.getNgayTao());
+            try {
+            	taiKhoanService.update(newTK);
+            	JOptionPane.showMessageDialog(this, 
+                        "Đổi mật khẩu thành công! Vui lòng đăng nhập lại bằng mật khẩu mới.", 
+                        "Thành công", 
+                        JOptionPane.INFORMATION_MESSAGE);
+			} catch (Exception e) {
+				
+				JOptionPane.showMessageDialog(this, 
+                        "Không thể cập nhật mật khẩu. Vui lòng thử lại sau.", 
+                        "Lỗi", 
+                        JOptionPane.ERROR_MESSAGE);
+				e.printStackTrace();
+			}
+
+            
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, 
+                    "Đã xảy ra lỗi khi kết nối cơ sở dữ liệu:\n" + ex.getMessage(), 
+                    "Lỗi", 
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
     private void thoat() {
         dispose();
+        usingSystemExit();
+    }
+    
+    private void usingSystemExit() {
         System.exit(0);
     }
 }
