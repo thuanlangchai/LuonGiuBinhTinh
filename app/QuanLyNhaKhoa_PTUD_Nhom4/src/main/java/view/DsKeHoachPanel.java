@@ -42,7 +42,7 @@ public class DsKeHoachPanel extends JPanel {
     public DsKeHoachPanel(Consumer<String> moChiTiet) {
         this.moChiTiet = moChiTiet;
         setOpaque(false);
-        setBorder(new EmptyBorder(6, 6, 16, 6));
+        setBorder(new EmptyBorder(8, 8, 8, 8));
 
         JPanel pnlThe = new JPanel(new BorderLayout(0, 8));
         pnlThe.setBackground(ViewTheme.TRANG);
@@ -115,7 +115,7 @@ public class DsKeHoachPanel extends JPanel {
         pnlGiua.add(lblDem, BorderLayout.SOUTH);
         pnlThe.add(pnlGiua, BorderLayout.CENTER);
         setLayout(new BorderLayout());
-        add(pnlThe, BorderLayout.NORTH);
+        add(pnlThe, BorderLayout.CENTER);
 
         KeHoachDuLieu.khiDoi(this::lamMoi);
         lamMoi();

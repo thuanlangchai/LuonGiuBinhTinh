@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Rectangle;
 import javax.swing.JPanel;
+import javax.swing.JViewport;
 import javax.swing.Scrollable;
 
 public class VungTrang extends JPanel implements Scrollable {
@@ -35,6 +36,9 @@ public class VungTrang extends JPanel implements Scrollable {
 
     @Override
     public boolean getScrollableTracksViewportHeight() {
-        return false;
+        if (!(getParent() instanceof JViewport)) {
+            return false;
+        }
+        return getPreferredSize().height < getParent().getHeight();
     }
 }

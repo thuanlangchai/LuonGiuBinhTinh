@@ -82,8 +82,13 @@ public class QuanLyView extends JFrame implements DieuHuong {
         JLabel lblBanQuyen = new JLabel("Luon Giu Binh Tinh. All rights reserved. Hotline: 0933.942.776", JLabel.CENTER);
         lblBanQuyen.setForeground(Color.WHITE);
         lblBanQuyen.setFont(ViewTheme.FONT_NHO);
-        lblBanQuyen.setBorder(new EmptyBorder(6, 0, 6, 0));
-        pnlGoc.add(lblBanQuyen, BorderLayout.SOUTH);
+        JPanel pnlChan = new JPanel(new BorderLayout());
+        pnlChan.setBackground(ViewTheme.XANH);
+        pnlChan.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(1, 0, 0, 0, ViewTheme.XANH_DAM),
+                new EmptyBorder(8, 12, 8, 12)));
+        pnlChan.add(lblBanQuyen, BorderLayout.CENTER);
+        pnlGoc.add(pnlChan, BorderLayout.SOUTH);
         setContentPane(pnlGoc);
         mo("lichhen");
     }

@@ -32,7 +32,7 @@ public class NhapKhoPanel extends JPanel {
         this.tieuDe = tieuDe;
         this.nhanNutLuu = nhanNutLuu;
         setOpaque(false);
-        setBorder(new EmptyBorder(6, 6, 16, 6));
+        setBorder(new EmptyBorder(8, 8, 8, 8));
 
         JPanel pnlNoiDung = new JPanel(new BorderLayout(0, 12));
         pnlNoiDung.setBackground(ViewTheme.TRANG);
@@ -163,7 +163,7 @@ public class NhapKhoPanel extends JPanel {
         pnlNoiDung.add(lblTieuDe, BorderLayout.NORTH);
         pnlNoiDung.add(pnlThan, BorderLayout.CENTER);
         setLayout(new BorderLayout());
-        add(pnlNoiDung, BorderLayout.NORTH);
+        add(pnlNoiDung, BorderLayout.CENTER);
     }
 
     private JPanel pnlTaoDongHang() {

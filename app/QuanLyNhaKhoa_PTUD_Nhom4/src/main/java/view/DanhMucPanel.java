@@ -26,7 +26,7 @@ public class DanhMucPanel extends JPanel {
     public DanhMucPanel(DieuHuong dieuHuong) {
         this.dieuHuong = dieuHuong;
         setOpaque(false);
-        setBorder(new EmptyBorder(6, 6, 16, 6));
+        setBorder(new EmptyBorder(8, 8, 8, 8));
         JPanel pnlThe = new JPanel(new BorderLayout(0, 10));
         pnlThe.setBackground(ViewTheme.TRANG);
         pnlThe.setBorder(new EmptyBorder(12, 14, 16, 14));
@@ -108,7 +108,7 @@ public class DanhMucPanel extends JPanel {
         pnlGiua.add(pnlLuoi, BorderLayout.CENTER);
         pnlThe.add(pnlGiua, BorderLayout.CENTER);
         setLayout(new BorderLayout());
-        add(pnlThe, BorderLayout.NORTH);
+        add(pnlThe, BorderLayout.CENTER);
     }
 
     private JPanel cot(JPanel... nhom) {
