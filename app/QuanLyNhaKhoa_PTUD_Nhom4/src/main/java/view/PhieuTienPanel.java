@@ -48,7 +48,7 @@ public class PhieuTienPanel extends JPanel {
     public PhieuTienPanel(boolean laPhieuThu) {
         this.laPhieuThu = laPhieuThu;
         setOpaque(false);
-        setBorder(new EmptyBorder(6, 6, 16, 6));
+        setBorder(new EmptyBorder(8, 8, 8, 8));
         String[] cot = laPhieuThu
                 ? new String[]{"Mã", "Ngày thu", "Mã KH", "Khách hàng", "Lý do", "Số tiền", "Hình thức thanh toán", "Trạng thái", "Bác sĩ", "Phụ tá", "Người giới thiệu", "Ngày tạo", "Người tạo"}
                 : new String[]{"Mã phiếu chi", "Nhà cung cấp", "Loại chi tiêu", "Lý do chi", "Số tiền", "Ngày chi", "Hình thức thanh toán", "Trạng thái", "Ngày tạo", "Người tạo"};
@@ -98,7 +98,7 @@ public class PhieuTienPanel extends JPanel {
         pnlGiua.add(lblNhanDem, BorderLayout.SOUTH);
         pnlThe.add(pnlGiua, BorderLayout.CENTER);
         setLayout(new BorderLayout());
-        add(pnlThe, BorderLayout.NORTH);
+        add(pnlThe, BorderLayout.CENTER);
         taiLai();
     }
 

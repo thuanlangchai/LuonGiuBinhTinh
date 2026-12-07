@@ -58,7 +58,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         this.ma = maMoi;
         removeAll();
         setLayout(new BorderLayout());
-        setBorder(new EmptyBorder(6, 6, 16, 6));
+        setBorder(new EmptyBorder(8, 8, 8, 8));
         JPanel pnlThe = new JPanel(new BorderLayout(0, 8));
         pnlThe.setBackground(ViewTheme.TRANG);
         pnlThe.setBorder(new EmptyBorder(12, 14, 12, 14));
@@ -73,7 +73,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         } else {
             pnlThe.add(pnlMauChung(tieuCua(ma), cotCua(ma), dongCua(ma)), BorderLayout.CENTER);
         }
-        add(pnlThe, BorderLayout.NORTH);
+        add(pnlThe, BorderLayout.CENTER);
         revalidate();
         repaint();
     }

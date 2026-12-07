@@ -66,7 +66,7 @@ public class KhachHangPanel extends JPanel {
         this.moKeHoach = moKeHoach;
         this.moToaThuoc = moToaThuoc;
         setOpaque(false);
-        setBorder(new EmptyBorder(6, 6, 16, 6));
+        setBorder(new EmptyBorder(8, 8, 8, 8));
         JPanel pnlthe = new JPanel(new BorderLayout(0, 8));
         pnlthe.setBackground(ViewTheme.TRANG);
         pnlthe.setBorder(new EmptyBorder(12, 14, 12, 14));
@@ -188,7 +188,7 @@ public class KhachHangPanel extends JPanel {
         pnlthe.add(pnlGiua, BorderLayout.CENTER);
         pnlthe.add(pnlChan, BorderLayout.SOUTH);
         setLayout(new BorderLayout());
-        add(pnlthe, BorderLayout.NORTH);
+        add(pnlthe, BorderLayout.CENTER);
         taiLai();
     }
 

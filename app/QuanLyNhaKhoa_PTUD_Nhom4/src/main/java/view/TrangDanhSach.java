@@ -49,11 +49,11 @@ public class TrangDanhSach extends JPanel {
 	public TrangDanhSach() {
 		super(new BorderLayout());
 		setOpaque(false);
-		setBorder(new EmptyBorder(6, 6, 16, 6));
+		setBorder(new EmptyBorder(8, 8, 8, 8));
 		pnlThe.setBackground(ViewTheme.TRANG);
 		pnlThe.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(255, 255, 255)),
 				new EmptyBorder(12, 14, 12, 14)));
-		add(pnlThe, BorderLayout.NORTH);
+		add(pnlThe, BorderLayout.CENTER);
 
 		ViewTheme.nutXanh(btnThem);
 		btnThem.addActionListener(e -> moForm(null, -1));

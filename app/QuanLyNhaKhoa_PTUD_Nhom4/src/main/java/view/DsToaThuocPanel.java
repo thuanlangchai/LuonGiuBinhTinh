@@ -43,7 +43,7 @@ public class DsToaThuocPanel extends JPanel {
     public DsToaThuocPanel(Runnable moLapToa) {
         this.moLapToa = moLapToa;
         setOpaque(false);
-        setBorder(new EmptyBorder(6, 6, 16, 6));
+        setBorder(new EmptyBorder(8, 8, 8, 8));
 
         JPanel pnlThe = new JPanel(new BorderLayout(0, 8));
         pnlThe.setBackground(ViewTheme.TRANG);
@@ -111,7 +111,7 @@ public class DsToaThuocPanel extends JPanel {
         pnlGiua.add(lblNhanDem, BorderLayout.SOUTH);
         pnlThe.add(pnlGiua, BorderLayout.CENTER);
         setLayout(new BorderLayout());
-        add(pnlThe, BorderLayout.NORTH);
+        add(pnlThe, BorderLayout.CENTER);
 
         ToaThuocDuLieu.khiDoi(this::lamMoi);
         lamMoi();
