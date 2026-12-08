@@ -3,7 +3,6 @@ package view;
 import entity.ChiTietKeHoachDieuTri;
 import entity.HoaDon;
 import entity.KeHoachDieuTri;
-import entity.KhachHang;
 import entity.LichHen;
 import entity.PhieuChi;
 import entity.PhieuThu;
@@ -298,6 +297,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         scrBang.setPreferredSize(new Dimension(400, 180));
         scrBang.setBorder(BorderFactory.createLineBorder(ViewTheme.VIEN));
         scrBang.getViewport().setBackground(ViewTheme.TRANG);
+        ViewTheme.canBangTheoKhung(scrBang, tbl);
         return scrBang;
     }
 
@@ -313,42 +313,9 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         ViewTheme.nutXanh(btnXuatDongPdf);
         btnXuatDongPdf.addActionListener(e -> xuatDongDangChonPdf());
         pnl.add(btnXuatDongPdf);
-        
-//        if (excel) {
-//            JButton btnXuat = new JButton("Xuất pdf...");
-//            ViewTheme.nutXanh(btnXuat);
-//            btnXuat.addActionListener(new ActionListener() {
-//                @Override
-//                public void actionPerformed(ActionEvent e) {
-//                    
-//                    HoaDon hd = new HoaDon();
-//                    
-//                    KhachHang kh = new KhachHang();
-//                    kh.setMaKH("KH-1");
-//                    
-//                    hd.setMaHoaDon("HD-1");
-//                    hd.setNgayLap(LocalDate.now());
-//                    hd.setKhachHang(kh);
-//                    
-//                    String filePath = "hoadon_" + hd.getMaHoaDon() + ".pdf";
-//
-//                    
-//                    boolean success = generatehdPdf(hd, filePath);
-//
-//                    if (success) {
-//                        JOptionPane.showMessageDialog(pnl, "Tạo hóa đơn thành công tại: " + filePath);
-//                    } else {
-//                        JOptionPane.showMessageDialog(pnl, "Có lỗi xảy ra khi tạo hóa đơn!", "Lỗi", JOptionPane.ERROR_MESSAGE);
-//                    }
-//                }
-//            });
-            pnl.add(btnXuatDongPdf);
-            
-         
-//        }
         return pnl;
     }
-//
+
     private String tieuCua(String maBaoCao) {
         if ("congno".equals(maBaoCao)) {
             return "Thống kê doanh thu";
@@ -998,7 +965,5 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
     
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
-		
 	}
 }

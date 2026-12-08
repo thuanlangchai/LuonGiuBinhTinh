@@ -126,17 +126,23 @@ public final class HoaDonDuLieu {
     }
 
     public static void thuTien(HoaDonView hd, long soTien) {
+        thuTien(hd, soTien, homNay(), "Thu tiền hóa đơn " + (hd == null ? "" : hd.ma),
+                "Tiền mặt", "Đã chi trả");
+    }
+
+    public static void thuTien(HoaDonView hd, long soTien, String ngayThu, String lyDo,
+            String hinhThuc, String trangThai) {
         if (hd == null || soTien <= 0) {
             return;
         }
         PhieuThu pt = new PhieuThu();
         pt.setMaPhieuThu(maPhieuThuMoi());
-        pt.setNgayThu(LocalDate.now());
+        pt.setNgayThu(NgayUtil.parseDate(ngayThu) != null ? NgayUtil.parseDate(ngayThu) : LocalDate.now());
         pt.setKhachHang(Refs.khachHang(hd.maKh));
-        pt.setLyDo("Thu tiền hóa đơn " + hd.ma);
+        pt.setLyDo(lyDo == null || lyDo.isBlank() ? "Thu tiền hóa đơn " + hd.ma : lyDo);
         pt.setSoTien(soTien);
-        pt.setHinhThucThanhToan("Tiền mặt");
-        pt.setTrangThai("Đã chi trả");
+        pt.setHinhThucThanhToan(hinhThuc == null || hinhThuc.isBlank() ? "Tiền mặt" : hinhThuc);
+        pt.setTrangThai(trangThai == null || trangThai.isBlank() ? "Đã chi trả" : trangThai);
         pt.setNgayTao(LocalDateTime.now());
         pt.setNguoiTao(Refs.nhanVien(DuLieuMau.NGUOI));
         HoaDonKemThanhToan item = hoaDonService.thuTien(hd.ma, soTien, pt);

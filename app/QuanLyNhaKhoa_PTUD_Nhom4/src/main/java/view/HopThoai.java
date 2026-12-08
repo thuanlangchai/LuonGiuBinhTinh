@@ -52,9 +52,23 @@ public class HopThoai extends JDialog {
         ViewTheme.nutXam(btnBoQua);
         ViewTheme.nutChinh(btnLuu);
         btnBoQua.addActionListener(e -> dispose());
+        final boolean[] dangLuu = {false};
         btnLuu.addActionListener(e -> {
-            luu();
-            dispose();
+            if (dangLuu[0] || !isShowing()) {
+                return;
+            }
+            dangLuu[0] = true;
+            btnLuu.setEnabled(false);
+            try {
+                if (luu()) {
+                    dispose();
+                }
+            } finally {
+                if (isShowing()) {
+                    dangLuu[0] = false;
+                    btnLuu.setEnabled(true);
+                }
+            }
         });
         JPanel pnlPhai = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         pnlPhai.setOpaque(false);
@@ -177,23 +191,22 @@ public class HopThoai extends JDialog {
         setVisible(true);
     }
 
-    private void luu() {
+    private boolean luu() {
         for (JComponent c : batBuoc) {
             if (c instanceof JTextField && ((JTextField) c).getText().trim().isEmpty()) {
                 JOptionPane.showMessageDialog(this, "Vui lòng nhập đủ các trường bắt buộc.");
-                return;
+                return false;
             }
             if (c instanceof JComboBox && (((JComboBox<?>) c).getSelectedItem() == null
                     || String.valueOf(((JComboBox<?>) c).getSelectedItem()).trim().isEmpty())) {
                 JOptionPane.showMessageDialog(this, "Vui lòng nhập đủ các trường bắt buộc.");
-                return;
+                return false;
             }
         }
         if (khiLuu != null) {
             khiLuu.run();
-        } else {
-            dispose();
         }
+        return true;
     }
 
     private void xoaO() {

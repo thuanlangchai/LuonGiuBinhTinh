@@ -1,6 +1,5 @@
 package view;
 
-import view.*;
 import entity.KhachHang;
 import entity.LichHen;
 import entity.NhanVien;
@@ -112,7 +111,7 @@ public class LichHenPanel extends JPanel {
                 }
                 daNeoNgay = true;
             }
-            for (LichHen lh : lichHenService.findTheoKhoang(dauKhoang().atStartOfDay(), cuoiKhoang().atStartOfDay())) {
+            for (LichHen lh : lichHenService.findTheoKhoang(dauKhoang().atStartOfDay(), cuocHenoiKhoang().atStartOfDay())) {
                 ds.add(mapCuocHen(lh));
             }
         } catch (Exception ex) {
@@ -131,7 +130,7 @@ public class LichHenPanel extends JPanel {
         return ngay;
     }
 
-    private LocalDate cuoiKhoang() {
+    private LocalDate cuocHenoiKhoang() {
         if ("thang".equals(cheDo)) {
             return ngay.withDayOfMonth(1).plusMonths(1);
         }
@@ -164,7 +163,7 @@ public class LichHenPanel extends JPanel {
         for (NhanVien nv : danhMucService.findAllNhanVien()) {
             kq.add(nv.getHoTen());
         }
-        return kq.isEmpty() ? DuLieuMau.BAC_SI : kq.toArray(new String[0]);
+        return kq.isEmpty() ? null : kq.toArray(new String[0]);
     }
 
     private String maBacSiTheoTen(String ten) {
@@ -308,9 +307,9 @@ public class LichHenPanel extends JPanel {
         }
         if ("tuan".equals(cheDo)) {
             LocalDate dau = ngay.with(DayOfWeek.MONDAY);
-            LocalDate cuoi = dau.plusDays(6);
-            return "tuần " + dau.getDayOfMonth() + " - " + cuoi.getDayOfMonth() + " Th"
-                    + String.format("%02d", cuoi.getMonthValue()) + " " + cuoi.getYear();
+            LocalDate cuocHenoi = dau.plusDays(6);
+            return "tuần " + dau.getDayOfMonth() + " - " + cuocHenoi.getDayOfMonth() + " Th"
+                    + String.format("%02d", cuocHenoi.getMonthValue()) + " " + cuocHenoi.getYear();
         }
         if ("2ngay".equals(cheDo)) {
             LocalDate sau = ngay.plusDays(1);
@@ -685,6 +684,7 @@ public class LichHenPanel extends JPanel {
         JScrollPane srcCuon = new JScrollPane(tblBang);
         srcCuon.setBorder(BorderFactory.createLineBorder(ViewTheme.VIEN));
         srcCuon.getViewport().setBackground(ViewTheme.TRANG);
+        ViewTheme.canBangTheoKhung(srcCuon, tblBang);
         return srcCuon;
     }
 
@@ -732,35 +732,50 @@ public class LichHenPanel extends JPanel {
         return pnlGoc;
     }
 
-    private void moForm(CuocHen cu, LocalDateTime luc) {
-        moForm(cu, luc, cu == null ? "Mới" : cu.trangThai);
+    private void moForm(CuocHen cuocHen, LocalDateTime luc) {
+        moForm(cuocHen, luc, cuocHen == null ? "Mới" : cuocHen.trangThai);
     }
 
-    private void moForm(CuocHen cu, LocalDateTime luc, String trangThaiMacDinh) {
-        HopThoai hopThoai = new HopThoai(cuaSoCha(), cu == null ? "Thêm lịch hẹn" : "Cập nhật lịch hẹn",
-                cu == null ? "Thêm" : "Lưu");
+    private void moForm(CuocHen cuocHen, LocalDateTime luc, String trangThaiMacDinh) {
+        HopThoai hopThoai = new HopThoai(cuocHenaSoCha(), cuocHen == null ? "Thêm lịch hẹn" : "Cập nhật lịch hẹn",
+                cuocHen == null ? "Thêm" : "Lưu");
 
         JComboBox<String> cmbKh = hopThoai.chon("Khách hàng", false, dsKhachCombo());
-        JTextField txtGhi = hopThoai.chu("Ghi chú", cu == null ? "" : cu.ghiChu, false);
-        JTextField txtBatDau = hopThoai.chu("Bắt đầu", (cu == null ? luc : cu.batDau).format(F_NGAY_pnlGio), true);
+        if (cuocHen != null) {
+            cmbKh.setSelectedIndex(-1);
+            for (int i = 0; i < cmbKh.getItemCount(); i++) {
+                String maKhach = cmbKh.getItemAt(i).split(" - ", 2)[0].trim();
+                if (maKhach.equals(cuocHen.maKH)) {
+                    cmbKh.setSelectedIndex(i);
+                    break;
+                }
+            }
+            if (cmbKh.getSelectedIndex() < 0) {
+                String khachHienTai = cuocHen.maKH + " - " + cuocHen.khach;
+                cmbKh.addItem(khachHienTai);
+                cmbKh.setSelectedItem(khachHienTai);
+            }
+        }
+        JTextField txtGhi = hopThoai.chu("Ghi chú", cuocHen == null ? "" : cuocHen.ghiChu, false);
+        JTextField txtBatDau = hopThoai.chu("Bắt đầu", (cuocHen == null ? luc : cuocHen.batDau).format(F_NGAY_pnlGio), true);
         JComboBox<String> cmbDuKien = hopThoai.chon("Thời lượng (phút)", true, "15", "30", "45", "60", "90", "120");
-        if (cu != null) {
-            cmbDuKien.setSelectedItem(String.valueOf(cu.phut));
+        if (cuocHen != null) {
+            cmbDuKien.setSelectedItem(String.valueOf(cuocHen.phut));
         }
 
         JComboBox<String> cmbLoaiLich = hopThoai.chon("Loại lịch hẹn", false, "Bình thường", "Khẩn cấp");
 
-        if (cu != null && cu.ghiChu != null && cu.ghiChu.contains("[KHẨN CẤP]")) {
+        if (cuocHen != null && cuocHen.ghiChu != null && cuocHen.ghiChu.contains("[KHẨN CẤP]")) {
             cmbLoaiLich.setSelectedItem("Khẩn cấp");
         }
 
         JComboBox<String> cmbBs = hopThoai.chon("Bác sĩ", true, dsBacSiCombo());
-        if (cu != null) {
-            cmbBs.setSelectedItem(cu.bacSi);
+        if (cuocHen != null) {
+            cmbBs.setSelectedItem(cuocHen.bacSi);
         }
         JComboBox<String> cmbPhuTa = hopThoai.chon("Phụ tá", false, "", "Nguyễn Khắc Duy", "Hồ Văn Khánh");
-        if (cu != null && cu.phuTa != null && !cu.phuTa.isEmpty()) {
-            cmbPhuTa.setSelectedItem(cu.phuTa);
+        if (cuocHen != null && cuocHen.phuTa != null && !cuocHen.phuTa.isEmpty()) {
+            cmbPhuTa.setSelectedItem(cuocHen.phuTa);
         }
         JComboBox<String> cmbTt = hopThoai.chon("Trạng thái", false, "Mới", "Xác nhận", "Đang đợi", "Đang điều trị",
                 "Hoàn tất", "Khách ra về", "Hủy bỏ");
@@ -814,14 +829,14 @@ public class LichHenPanel extends JPanel {
 
             String maBacSiMoi = maBacSiTheoTen(String.valueOf(cmbBs.getSelectedItem()));
 
-            LichHen entity = cu == null ? new LichHen() : lichHenService.findById(cu.maLichHen);
+            LichHen entity = cuocHen == null ? new LichHen() : lichHenService.findById(cuocHen.maLichHen);
             if (entity == null) {
                 entity = new LichHen();
             }
-            if (cu == null) {
+            if (cuocHen == null) {
                 entity.setMaLichHen(maLichMoi());
             } else {
-                entity.setMaLichHen(cu.maLichHen);
+                entity.setMaLichHen(cuocHen.maLichHen);
             }
             entity.setKhachHang(Refs.khachHang(maKH));
             entity.setBatDau(pnlGio);
@@ -833,7 +848,7 @@ public class LichHenPanel extends JPanel {
 
             entity.setTrangThai(String.valueOf(cmbTt.getSelectedItem()));
             try {
-                if (cu == null) {
+                if (cuocHen == null) {
                     if (lichHenService.add(entity) == null) {
                         JOptionPane.showMessageDialog(this, "Không thêm được lịch hẹn.");
                         return;
@@ -849,7 +864,7 @@ public class LichHenPanel extends JPanel {
         });
     }
 
-    private Window cuaSoCha() {
+    private Window cuocHenaSoCha() {
         return SwingUtilities.getWindowAncestor(this);
     }
 

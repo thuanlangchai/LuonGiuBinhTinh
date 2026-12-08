@@ -115,6 +115,8 @@ public class KeHoachDieuTriPanel extends JPanel {
         ViewTheme.ganThaoTac(tblBang, this::xuLyHang);
         JScrollPane scrCuon = new JScrollPane(tblBang);
         scrCuon.setBorder(BorderFactory.createLineBorder(ViewTheme.VIEN));
+        scrCuon.getViewport().setBackground(ViewTheme.TRANG);
+        ViewTheme.canBangTheoKhung(scrCuon, tblBang);
 
         JButton btnNutThemDv = new JButton("+ Thêm dịch vụ");
         JButton btnNutHoaDon = new JButton("Lập hóa đơn");
@@ -135,8 +137,7 @@ public class KeHoachDieuTriPanel extends JPanel {
         pnlnutTrai.add(btnNutHoaDon);
         pnlnutTrai.add(btnNutThanhToan);
         pnlnutTrai.add(btnNutLenLich);
-        
-        
+
         JPanel pnlThongKe = new JPanel(new FlowLayout(FlowLayout.RIGHT, 18, 0));
         pnlThongKe.setOpaque(false);
         pnlThongKe.add(oSo(lblTongCong, "Tổng cộng", ViewTheme.CHU));
@@ -554,7 +555,7 @@ public class KeHoachDieuTriPanel extends JPanel {
     private static String[] tenDichVu() {
         CauHinhTrang c = DanhMucDb.lay("dichvu");
         if (c == null || c.duLieu.length == 0) {
-            return DuLieuMau.TEN_DV;
+            return null;
         }
         String[] ten = new String[c.duLieu.length];
         for (int i = 0; i < c.duLieu.length; i++) {
@@ -638,8 +639,8 @@ public class KeHoachDieuTriPanel extends JPanel {
         Window w = SwingUtilities.getWindowAncestor(this);
         HopThoai hopThoai = new HopThoai(w, "Lên lịch hẹn cho KH: " + keHoachHienTai.tenKh, "Xác nhận lên lịch");
 
-        String[] dsBs = DuLieuMau.dsBacSi(); 
-        
+        String[] dsBs = DuLieuMau.dsBacSi();
+
         JComboBox<String> cmbDichVu = hopThoai.chon("Dịch vụ thực hiện", true, tenDichVu());
         JTextField txtBatDau = hopThoai.chu("Thời gian (yyyy-MM-dd HH:mm)", LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")) + " 09:00", true);
         JComboBox<String> cmbDuKien = hopThoai.chon("Thời lượng (phút)", true, "30", "45", "60", "90", "120");
@@ -658,18 +659,18 @@ public class KeHoachDieuTriPanel extends JPanel {
                 String maBs = DuLieuMau.maBacSiTheoTen(tenBacSiChon);
 
                 LichHen lhMoi = new LichHen();
-                lhMoi.setMaLichHen("LH" + System.currentTimeMillis() % 10000); 
+                lhMoi.setMaLichHen("LH" + System.currentTimeMillis() % 10000);
                 lhMoi.setKhachHang(entity.Refs.khachHang(keHoachHienTai.maKH));
                 lhMoi.setBatDau(thoiGianBatDau);
                 lhMoi.setThoiLuongPhut(thoiLuong);
                 lhMoi.setBacSi(entity.Refs.nhanVien(maBs));
                 lhMoi.setKeHoachDieuTri(entity.Refs.keHoach(keHoachHienTai.maKeHoach));
-                
-                String ghiChuDayDu = String.format("Dịch vụ: %s - %s [KHDT:%s]", 
-                        dichVuChon, 
-                        txtGhiChu.getText().trim(), 
+
+                String ghiChuDayDu = String.format("Dịch vụ: %s - %s [KHDT:%s]",
+                        dichVuChon,
+                        txtGhiChu.getText().trim(),
                         keHoachHienTai.maKeHoach);
-                
+
                 lhMoi.setGhiChu(ghiChuDayDu);
                 lhMoi.setTrangThai("Mới");
 
@@ -684,12 +685,16 @@ public class KeHoachDieuTriPanel extends JPanel {
             }
         });
     }
-    
+
     private void setDonGia() {
-        int soLuong = Integer.parseInt(txtSoLuong.getText());
-        long donGia = giaDichVu(String.valueOf(cmbDichVu.getSelectedItem()));
-        long sum = donGia * soLuong;
-        txtDonGia.setText(ViewTheme.tien(sum));
+        try {
+            int soLuong = Integer.parseInt(txtSoLuong.getText());
+            long donGia = giaDichVu(String.valueOf(cmbDichVu.getSelectedItem()));
+            long sum = donGia * soLuong;
+            txtDonGia.setText(ViewTheme.tien(sum));
+        } catch (Exception e) {
+            System.out.println("Dữ liệu nhập không hợp lệ !");
+        }
     }
 
     private static String nullSafe(String s) {

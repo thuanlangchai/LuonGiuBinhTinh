@@ -120,6 +120,7 @@ public class TrangDanhSach extends JPanel {
 		ViewTheme.vienNhap(scr);
 		scr.setPreferredSize(new Dimension(200, 420));
 		scr.getViewport().setBackground(ViewTheme.TRANG);
+		ViewTheme.canBangTheoKhung(scr, tblBang);
 
 		lblDem.setFont(ViewTheme.FONT_NHO);
 		lblDem.setForeground(ViewTheme.CHU_NHAT);
@@ -168,14 +169,15 @@ public class TrangDanhSach extends JPanel {
 		btnThem.setText(c.nutThem);
 		txtTim.setText("");
 		txtTim.datGoiY(c.goiY);
-		model = ViewTheme.taoModel(c.cot, true, true);
+		model = ViewTheme.taoModel(c.cot, false, true);
 		for (Object[] dong : c.duLieu) {
-			model.addRow(ViewTheme.dongBang(dong, true, true));
+			model.addRow(ViewTheme.dongBang(dong, false, true));
 		}
 		tblBang.setModel(model);
 		sapXep = new TableRowSorter<DefaultTableModel>(model);
 		tblBang.setRowSorter(sapXep);
 		ViewTheme.trangTriBang(tblBang);
+		ViewTheme.canBang(tblBang);
 		dungBoLoc();
 		dangNap = false;
 		loc();
@@ -269,7 +271,7 @@ public class TrangDanhSach extends JPanel {
 	private boolean khopDong(int hang, String tu) {
 		boolean coChu = tu.isEmpty();
 		if (!coChu) {
-			for (int c = 1; c < model.getColumnCount() - 1; c++) {
+			for (int c = 0; c < model.getColumnCount() - 1; c++) {
 				Object v = model.getValueAt(hang, c);
 				if (v != null && v.toString().toLowerCase().contains(tu)) {
 					coChu = true;
@@ -282,7 +284,7 @@ public class TrangDanhSach extends JPanel {
 		}
 		if (cmbNhom != null && cmbNhom.getSelectedIndex() > 0) {
 			int cotNhom = timCot("Nhóm dịch vụ");
-			Object v = model.getValueAt(hang, cotNhom >= 0 ? cotNhom : 1);
+			Object v = model.getValueAt(hang, cotNhom >= 0 ? cotNhom : 0);
 			if (v == null || !cmbNhom.getSelectedItem().equals(v.toString())) {
 				return false;
 			}
@@ -360,7 +362,7 @@ public class TrangDanhSach extends JPanel {
 
 	private String noiDung(int hang) {
 		StringBuilder sb = new StringBuilder();
-		for (int c = 1; c < model.getColumnCount() - 1; c++) {
+		for (int c = 0; c < model.getColumnCount() - 1; c++) {
 			sb.append(model.getColumnName(c)).append(": ").append(model.getValueAt(hang, c)).append("\n");
 		}
 		return sb.toString();
@@ -370,7 +372,7 @@ public class TrangDanhSach extends JPanel {
 		int n = cauHinh.cot.length;
 		Object[] dong = new Object[n];
 		for (int i = 0; i < n; i++) {
-			dong[i] = model.getValueAt(hang, i + 1);
+			dong[i] = model.getValueAt(hang, i);
 		}
 		return dong;
 	}

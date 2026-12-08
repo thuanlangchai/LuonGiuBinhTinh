@@ -5,6 +5,8 @@ import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.text.DecimalFormat;
@@ -18,6 +20,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
+import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.UIManager;
@@ -26,8 +29,12 @@ import javax.swing.plaf.basic.BasicButtonUI;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
+import javax.swing.table.TableColumn;
 
 public final class ViewTheme {
+
+    public static final int RONG_COT_THAO_TAC = 160;
+    public static final int RONG_COT_DU_LIEU = 140;
 
     private ViewTheme() {
     }
@@ -294,28 +301,48 @@ public final class ViewTheme {
                 return c;
             }
         });
-        if (tbl.getColumnCount() > 0 && "".equals(tbl.getColumnName(0))) {
-        	tbl.getColumnModel().getColumn(0).setMaxWidth(46);
-        	tbl.getColumnModel().getColumn(0).setPreferredWidth(46);
-        }
-        int cuoi = tbl.getColumnCount() - 1;
-        if (cuoi >= 0 && "Thao tác".equals(tbl.getColumnName(cuoi))) {
-        	tbl.getColumnModel().getColumn(cuoi).setPreferredWidth(160);
-        	tbl.getColumnModel().getColumn(cuoi).setMaxWidth(180);
-        }
         for (int i = 0; i < tbl.getColumnCount(); i++) {
-            if (i == 0 && "".equals(tbl.getColumnName(0))) {
-                continue;
+            String ten = tbl.getColumnName(i);
+            TableColumn cot = tbl.getColumnModel().getColumn(i);
+            cot.setPreferredWidth("Thao tác".equals(ten) ? RONG_COT_THAO_TAC : RONG_COT_DU_LIEU);
+            cot.setMinWidth(80);
+            if ("Thao tác".equals(ten)) {
+                cot.setMaxWidth(RONG_COT_THAO_TAC);
             }
-            if ("Thao tác".equals(tbl.getColumnName(i))) {
-                continue;
-            }
-            tbl.getColumnModel().getColumn(i).setPreferredWidth(140);
         }
-        if (tbl.getColumnCount() <= 7) {
-        	tbl.setAutoResizeMode(JTable.AUTO_RESIZE_SUBSEQUENT_COLUMNS);
+        tbl.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+    }
+
+    public static void canBangTheoKhung(JScrollPane scr, JTable tbl) {
+        scr.getViewport().addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+                canBang(tbl);
+            }
+        });
+        canBang(tbl);
+    }
+
+    public static void canBang(JTable tbl) {
+        if (tbl == null || tbl.getParent() == null) {
+            return;
+        }
+        int rong = tbl.getParent().getWidth();
+        if (rong <= 0) {
+            return;
+        }
+        int tong = 0;
+        for (int i = 0; i < tbl.getColumnCount(); i++) {
+            tong += tbl.getColumnModel().getColumn(i).getPreferredWidth();
+        }
+        if (tong <= rong) {
+            tbl.setAutoResizeMode(JTable.AUTO_RESIZE_SUBSEQUENT_COLUMNS);
         } else {
-        	tbl.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+            tbl.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+            for (int i = 0; i < tbl.getColumnCount(); i++) {
+                TableColumn cot = tbl.getColumnModel().getColumn(i);
+                cot.setWidth(cot.getPreferredWidth());
+            }
         }
     }
 

@@ -1,5 +1,6 @@
 package view;
 
+import entity.DonVi;
 import entity.KhachHang;
 import entity.LoaiRang;
 import entity.LoaiSanPham;
@@ -17,21 +18,6 @@ import view.model.CauHinhTrang;
 public final class DuLieuMau {
 
     public static final String NGUOI = "NV01";
-    public static final String[] BAC_SI = {"Lê Trần Quang Thanh", "Hồ Văn Khánh", "Nguyễn Khắc Duy"};
-    public static final String[] KHACH = {
-        "0001 - Lê Trần Quang Thanh - 03xxxx2808",
-        "0002 - Nguyễn Minh Lý",
-        "0003 - Nguyễn Minh Thuận"
-    };
-    public static final String[] NHOM_DV = {
-        "CHỈNH NHA", "CHUẨN ĐOÁN HÌNH ẢNH", "ĐIỀU TRỊ NHA CHU", "PHỤC HÌNH RĂNG SỨ",
-        "NHA KHOA TRẺ EM", "PHỤC HÌNH THÁO LẮP", "NHA KHOA THẨM MỸ", "PHỤC HÌNH CỐ ĐỊNH",
-        "PHẪU THUẬT", "IMPLANT"
-    };
-    public static final String[] TEN_DV = {
-        "Niềng răng mắc cài tự buộc", "Cạo vôi - Đánh bóng", "Thăm khám - Tư vấn",
-        "Nhổ răng khôn", "Trám răng", "Tẩy trắng răng"
-    };
 
     private static final Map<String, CauHinhTrang> DS = new LinkedHashMap<String, CauHinhTrang>();
 
@@ -47,7 +33,7 @@ public final class DuLieuMau {
         dat(new CauHinhTrang("nhanvien", "Nhân viên", "Tìm nhân viên...", "Thêm nhân viên",
                 new String[]{"Mã NV", "Chức danh", "Họ và tên", "Email", "Số điện thoại", "Vai trò", "Kích hoạt", "Chi nhánh"},
                 null, null));
-        
+
         dat(new CauHinhTrang("rang", "Răng", "Tìm răng...", "Thêm răng",
                 new String[]{"Mã răng", "Tên răng", "Loại răng"}, null, null));
 
@@ -116,7 +102,7 @@ public final class DuLieuMau {
             }
         } catch (Exception ignored) {
         }
-        return KHACH;
+        return null;
     }
 
     public static String[] dsBacSi() {
@@ -132,7 +118,7 @@ public final class DuLieuMau {
             }
         } catch (Exception ignored) {
         }
-        return BAC_SI;
+        return null;
     }
 
     public static String[] dsNhomDv() {
@@ -148,7 +134,7 @@ public final class DuLieuMau {
             }
         } catch (Exception ignored) {
         }
-        return NHOM_DV;
+        return null;
     }
 
     public static String[] dsSanPham() {
@@ -164,7 +150,7 @@ public final class DuLieuMau {
             }
         } catch (Exception ignored) {
         }
-        return new String[]{"Găng tay", "Khẩu trang", "Mũi khoan", "aptx 4869"};
+        return null;
     }
 
     public static String[] dsLoaiRang() {
@@ -178,7 +164,21 @@ public final class DuLieuMau {
             }
         } catch (Exception ignored) {
         }
-        return new String[]{"LR01 - Hàm trên", "LR02 - Hàm dưới", "LR03 - Răng sữa"};
+        return null;
+    }
+
+    public static String[] dsDonVi() {
+        try {
+            List<String> ketQua = new ArrayList<>();
+            for (DonVi donVi : new DanhMuc_Service().findAllDonVi()) {
+                ketQua.add(donVi.getMaDonVi() + " - " + donVi.getTenDonVi());
+            }
+            if (!ketQua.isEmpty()) {
+                return ketQua.toArray(new String[0]);
+            }
+        } catch (Exception ignored) {
+        }
+        return null;
     }
 
     public static String[] dsLoaiSanPham() {
@@ -192,7 +192,7 @@ public final class DuLieuMau {
             }
         } catch (Exception ignored) {
         }
-        return new String[]{"LSP01 - Vật tư tiêu hao", "LSP02 - Thuốc", "LSP03 - Thiết bị"};
+        return null;
     }
 
     public static String maBacSiTheoTen(String ten) {
@@ -206,15 +206,6 @@ public final class DuLieuMau {
                 }
             }
         } catch (Exception ignored) {
-        }
-        if ("Lê Trần Quang Thanh".equals(ten)) {
-            return "NV03";
-        }
-        if ("Hồ Văn Khánh".equals(ten)) {
-            return "NV02";
-        }
-        if ("Nguyễn Khắc Duy".equals(ten)) {
-            return "NV01";
         }
         return "";
     }

@@ -326,7 +326,7 @@ public final class DanhMucDb {
             }
             case "thuoc" -> {
                 for (Thuoc thuoc : SVC.findAllThuoc()) {
-                    danhSach.add(new Object[]{thuoc.getMaThuoc(), thuoc.getTenThuoc(), entity.Refs.text(entity.Refs.maDonVi(thuoc.getDonVi())), ViewTheme.tien(thuoc.getGia()),
+                    danhSach.add(new Object[]{thuoc.getMaThuoc(), thuoc.getTenThuoc(), thuoc.getDonVi().getTenDonVi(), ViewTheme.tien(thuoc.getGia()),
                         thuoc.getCachDung() == null ? "" : thuoc.getCachDung()});
                 }
             }
