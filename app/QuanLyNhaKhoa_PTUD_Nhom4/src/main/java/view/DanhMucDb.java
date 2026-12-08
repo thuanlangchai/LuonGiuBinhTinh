@@ -244,6 +244,22 @@ public final class DanhMucDb {
         	break;
         case "loaisanpham":
         	tienTo = "LSP";
+        	break;
+        case "nhomdichvu":
+            tienTo = "ND";
+            break;
+        case "nhomkhach":
+            tienTo = "NK";
+            break;
+        case "dieutri":
+            tienTo = "DT";
+            break;
+        case "donvi":
+            tienTo = "DV";
+            break;
+        case "thoigian":
+            tienTo = "TL";
+            break;
         default:
             tienTo = "ID";
             break;

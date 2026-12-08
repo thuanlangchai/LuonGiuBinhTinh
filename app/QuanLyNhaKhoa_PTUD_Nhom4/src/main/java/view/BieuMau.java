@@ -74,6 +74,12 @@ public final class BieuMau {
         for (int i = 0; i < cauHinh.cot.length; i++) {
             txtCacTruong[i] = hopThoai.chu(cauHinh.cot[i], gia(cu, i), i == 0);
         }
+        if (!sua(cu) && txtCacTruong.length > 0) {
+            txtCacTruong[0].setText(DanhMucDb.sinhMaTuDong(cauHinh.ma));
+            txtCacTruong[0].setEditable(false);
+            txtCacTruong[0].setFocusable(false);
+            txtCacTruong[0].setBackground(new Color(240, 240, 240));
+        }
         hopThoai.hien(() -> {
             Object[] dong = new Object[cauHinh.cot.length];
             for (int i = 0; i < txtCacTruong.length; i++) {
