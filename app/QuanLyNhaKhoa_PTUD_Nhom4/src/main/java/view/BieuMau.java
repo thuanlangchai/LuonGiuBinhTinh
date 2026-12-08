@@ -110,7 +110,9 @@ public final class BieuMau {
         HopThoai hopThoai = new HopThoai(cuaSo, sua(cu) ? "Cập nhật thuốc" : "Thêm thuốc",
                 sua(cu) ? "Lưu" : "Thêm thuốc");
         JTextField txtMa = hopThoai.chu("Mã thuốc", gia(cu, 0), true);
-        txtMa.setText(DanhMucDb.sinhMaTuDong("thuoc"));
+        if (cu == null) {
+            txtMa.setText(DanhMucDb.sinhMaTuDong("thuoc"));
+        }
         txtMa.setEditable(false);
         txtMa.setFocusable(false);
         txtMa.setBackground(new Color(240, 240, 240));
