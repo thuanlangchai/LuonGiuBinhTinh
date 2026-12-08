@@ -131,8 +131,7 @@ public class QuanLyView extends JFrame implements DieuHuong {
             {"Sản phẩm", "sanpham"},
             {"Nhà cung cấp", "nhacungcap"}
         }));
-        pnlNav.add(btnNutMenu("Thống kê", new String[][]{
-            {"Thống kê cá nhân", "bc:dtcanhan"},
+        pnlNav.add(btnNutMenu("Thống kê", new String[][]{            
             {"Thống kê doanh thu", "bc:congno"},}));
         pnlNav.add(btnNutMenu("Tìm kiếm", new String[][]{
             {"Khách hàng", "khachhang"},

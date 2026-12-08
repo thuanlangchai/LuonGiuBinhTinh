@@ -79,33 +79,6 @@ public class NhapKhoPanel extends JPanel {
         pnlThemDong.setOpaque(false);
         pnlThemDong.add(btnThemDong);
 
-        JLabel lblTenFile = new JLabel("No file chosen");
-        JButton btnChonFile = new JButton("Choose File");
-        ViewTheme.nutXam(btnChonFile);
-        btnChonFile.addActionListener(e -> {
-            JFileChooser fch = new JFileChooser();
-            if (fch.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
-                lblTenFile.setText(fch.getSelectedFile().getName());
-            }
-        });
-        JButton btnTaiMau = new JButton("Tải file excel mẫu");
-        ViewTheme.nutLink(btnTaiMau);
-        btnTaiMau.setForeground(ViewTheme.XANH_DAM);
-        btnTaiMau.addActionListener(e -> JOptionPane.showMessageDialog(this,
-                "File mẫu gồm cột: Sản phẩm, Số lượng, Đơn giá."));
-
-        JPanel pnlExcel = new JPanel(new GridLayout(0, 2, 8, 8));
-        pnlExcel.setOpaque(false);
-        pnlExcel.setBorder(BorderFactory.createTitledBorder("Nhập liệu từ excel"));
-        pnlExcel.add(lblTaoLabel("Nhập file excel"));
-        JPanel pnlHangFile = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-        pnlHangFile.setOpaque(false);
-        pnlHangFile.add(btnChonFile);
-        pnlHangFile.add(lblTenFile);
-        pnlExcel.add(pnlHangFile);
-        pnlExcel.add(lblTaoLabel("File mẫu"));
-        pnlExcel.add(btnTaiMau);
-
         JButton btnBoQua = new JButton("Bỏ qua");
         JButton btnLuu = new JButton(nhanNutLuu);
         ViewTheme.nutXam(btnBoQua);
@@ -147,7 +120,6 @@ public class NhapKhoPanel extends JPanel {
         pnlDanhSachDong.setAlignmentX(LEFT_ALIGNMENT);
         pnlThemDong.setAlignmentX(LEFT_ALIGNMENT);
         pnlTongHang.setAlignmentX(LEFT_ALIGNMENT);
-        pnlExcel.setAlignmentX(LEFT_ALIGNMENT);
         pnlChan.setAlignmentX(LEFT_ALIGNMENT);
         pnlThan.add(pnlForm);
         pnlThan.add(Box.createVerticalStrut(12));
@@ -155,8 +127,6 @@ public class NhapKhoPanel extends JPanel {
         pnlThan.add(pnlDanhSachDong);
         pnlThan.add(pnlThemDong);
         pnlThan.add(pnlTongHang);
-        pnlThan.add(Box.createVerticalStrut(8));
-        pnlThan.add(pnlExcel);
         pnlThan.add(Box.createVerticalStrut(12));
         pnlThan.add(pnlChan);
 

@@ -7,6 +7,7 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.event.HierarchyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.List;
@@ -77,6 +78,11 @@ public class ToaThuocPanel extends JPanel {
 		pnlDsThuoc.setLayout(new BoxLayout(pnlDsThuoc, BoxLayout.Y_AXIS));
 		pnlDsThuoc.setBackground(ViewTheme.TRANG);
 		napThuocTuDb();
+		addHierarchyListener(e -> {
+			if ((e.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
+				taiLaiThuoc();
+			}
+		});
 		txtTim.getDocument().addDocumentListener(new DocumentListener() {
 			@Override
 			public void insertUpdate(DocumentEvent e) {
@@ -246,6 +252,14 @@ public class ToaThuocPanel extends JPanel {
 		} catch (NumberFormatException e) {
 			return 0;
 		}
+	}
+
+	public void taiLaiThuoc() {
+		pnlDsThuoc.removeAll();
+		napThuocTuDb();
+		locThe();
+		pnlDsThuoc.revalidate();
+		pnlDsThuoc.repaint();
 	}
 
 	private void napThuocTuDb() {
