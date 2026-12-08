@@ -1,4 +1,4 @@
-package app;
+    package app;
 
 import javax.swing.SwingUtilities;
 import view.LoginView;

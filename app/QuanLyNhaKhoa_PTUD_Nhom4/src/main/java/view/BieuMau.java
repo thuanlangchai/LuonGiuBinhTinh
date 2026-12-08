@@ -225,7 +225,8 @@ public final class BieuMau {
         if (!gia(cu, 6).isEmpty()) {
             cmbKichHoat.setSelectedItem(gia(cu, 6));
         }
-        JComboBox<String> cmbChiNhanh = hopThoai.chon("Chi nhánh", true, "CN1");
+        JComboBox<String> cmbChiNhanh = hopThoai.chon("Chi nhánh", true, DuLieuMau.dsChiNhanh());
+        chonCombo(cmbChiNhanh, gia(cu, 2));        
         if (!gia(cu, 7).isEmpty()) {
             cmbChiNhanh.setSelectedItem(gia(cu, 7));
         }
@@ -237,7 +238,7 @@ public final class BieuMau {
             txtSdt.getText().trim(),
             String.valueOf(cmbVaiTro.getSelectedItem()),
             String.valueOf(cmbKichHoat.getSelectedItem()),
-            String.valueOf(cmbChiNhanh.getSelectedItem())
+            maTuCombo(cmbChiNhanh)
         }));
     }
 

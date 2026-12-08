@@ -1,5 +1,6 @@
 package view;
 
+import entity.ChiNhanh;
 import entity.DonVi;
 import entity.KhachHang;
 import entity.LoaiRang;
@@ -121,6 +122,22 @@ public final class DuLieuMau {
         return null;
     }
 
+    public static String[] dsChiNhanh() {
+        try {
+            List<String> ketQua = new ArrayList<>();
+            for (ChiNhanh chiNhanh : new DanhMuc_Service().findAllChiNhanh()) {
+                if (chiNhanh.getTenChiNhanh() != null && !chiNhanh.getTenChiNhanh().isBlank()) {
+                    ketQua.add(chiNhanh.getMaChiNhanh() + " - " + chiNhanh.getTenChiNhanh());
+                }
+            }
+            if (!ketQua.isEmpty()) {
+                return ketQua.toArray(new String[0]);
+            }
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
     public static String[] dsNhomDv() {
         try {
             List<String> ketQua = new ArrayList<>();
@@ -180,6 +197,7 @@ public final class DuLieuMau {
         }
         return null;
     }
+    
 
     public static String[] dsLoaiSanPham() {
         try {

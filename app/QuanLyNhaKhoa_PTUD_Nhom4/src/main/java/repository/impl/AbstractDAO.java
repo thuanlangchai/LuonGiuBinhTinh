@@ -128,7 +128,7 @@ public abstract class AbstractDAO<T> implements Generic<T> {
                 setParameters(statement, parameters);
                 return statement.executeUpdate();
             }
-        } catch (SQLException e) {
+        } catch (SQLException e) {           
             throw new DataAccessException("Lỗi ghi dữ liệu", e);
         } finally {
             closeOwned(connection, owned);
