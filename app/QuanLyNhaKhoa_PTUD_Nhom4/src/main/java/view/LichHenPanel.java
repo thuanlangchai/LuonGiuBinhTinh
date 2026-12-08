@@ -50,6 +50,7 @@ import view.model.CuocHen;
 public class LichHenPanel extends JPanel {
 
     private static final int CAO_O = 36;
+    private static final int CAO_THE = 84;
     private static final int pnlGio_DAU = 7;
     private static final int SO_O = 24;
     private static final DateTimeFormatter F_pnlGio = DateTimeFormatter.ofPattern("HH:mm");
@@ -487,7 +488,7 @@ public class LichHenPanel extends JPanel {
             }
             int y = phut * CAO_O / 30;
 
-            int cao = Math.max(CAO_O - 4, c.phut * CAO_O / 30 - 4);
+            int cao = CAO_THE;
             JPanel pnlThe = new JPanel(new BorderLayout());
             if (c.ghiChu != null && c.ghiChu.contains("[KHẨN CẤP]")) {
                 pnlThe.setBackground(new Color(254, 226, 226));
