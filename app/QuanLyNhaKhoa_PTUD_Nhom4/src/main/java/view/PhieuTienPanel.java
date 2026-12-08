@@ -105,7 +105,7 @@ public class PhieuTienPanel extends JPanel {
     public void taiLai() {
         model.setRowCount(0);
         if (laPhieuThu) {
-            for (PhieuThu phieuThu : thuSvc.findAllPhieuThu()) {
+            for (PhieuThu phieuThu : thuSvc.findAllPhieuThu()) {                
                 model.addRow(ViewTheme.dongBang(new Object[]{
                     phieuThu.getMaPhieuThu(),
                     NgayUtil.fmt(phieuThu.getNgayThu()),
@@ -119,7 +119,7 @@ public class PhieuTienPanel extends JPanel {
                     "",
                     phieuThu.getNguoiGioiThieu() == null ? "" : phieuThu.getNguoiGioiThieu(),
                     NgayUtil.fmtFull(phieuThu.getNgayTao()),
-                    phieuThu.getNguoiTao() == null ? "" : phieuThu.getNguoiTao()
+                    phieuThu.getNguoiTao() == null ? "" : entity.Refs.tenNv(phieuThu.getNguoiTao())
                 }, false, true));
             }
         } else {
@@ -134,7 +134,7 @@ public class PhieuTienPanel extends JPanel {
                     phieuChi.getHinhThucThanhToan(),
                     phieuChi.getTrangThai(),
                     NgayUtil.fmtFull(phieuChi.getNgayTao()),
-                    phieuChi.getNguoiTao() == null ? "" : phieuChi.getNguoiTao()
+                    phieuChi.getNguoiTao() == null ? "" : entity.Refs.tenNv(phieuChi.getNguoiTao())
                 }, false, true));
             }
         }

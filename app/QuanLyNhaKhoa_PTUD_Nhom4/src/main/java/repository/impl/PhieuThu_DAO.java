@@ -20,7 +20,7 @@ public class PhieuThu_DAO extends AbstractDAO<PhieuThu> implements PhieuThu_IDAO
             JOIN KhachHang kh ON kh.maKH = pt.maKH
             LEFT JOIN NhanVien bs ON bs.maNhanVien = pt.maBacSi
             LEFT JOIN NhanVien pta ON pta.maNhanVien = pt.maPhuTa
-            LEFT JOIN NhanVien nt ON nt.maNhanVien = pt.maPhuTa                             
+            LEFT JOIN NhanVien nt ON nt.maNhanVien = pt.nguoiTao                             
             """;
 
     private final PhieuThuMapper mapper = new PhieuThuMapper();
