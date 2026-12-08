@@ -216,7 +216,9 @@ public final class BieuMau {
         txtChucDanh.setText(gia(cu, 1));
         JTextField txtTen = hopThoai.chu("Họ và tên", gia(cu, 2), true);
         JTextField txtEmail = hopThoai.chu("Email", gia(cu, 3), false);
+        hopThoai.rangBuoc(txtEmail, KiemTraDuLieu::loiEmail);
         JTextField txtSdt = hopThoai.chu("Số điện thoại", gia(cu, 4), false);
+        hopThoai.rangBuoc(txtSdt, KiemTraDuLieu::loiSdt);
         JComboBox<String> cmbVaiTro = hopThoai.chon("Vai trò", true, "Bác sĩ", "Phụ tá", "Lễ tân", "Tư vấn", "Sale");
         if (!gia(cu, 5).isEmpty()) {
             cmbVaiTro.setSelectedItem(gia(cu, 5));

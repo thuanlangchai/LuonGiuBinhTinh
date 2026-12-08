@@ -314,8 +314,7 @@ public class KhachHangPanel extends JPanel {
         if (sua) {
             cmbGioi.setSelectedItem(model.getValueAt(hang, 2));
         }
-        JTextField txtngaySinh = oForm(sua ? String.valueOf(model.getValueAt(hang, 3)) : "");
-        JTextField txtdiaChi = oForm(sua ? String.valueOf(model.getValueAt(hang, 6)) : "");
+        JTextField txtngaySinh = oForm(sua ? String.valueOf(model.getValueAt(hang, 3)) : "");        JTextField txtdiaChi = oForm(sua ? String.valueOf(model.getValueAt(hang, 6)) : "");
         JTextField txtghi = oForm(sua ? String.valueOf(model.getValueAt(hang, 8)) : "");
         JComboBox<String> cmbChiNhanh = new JComboBox<String>(new String[]{"CN1", "Quang Thanh"});
         ViewTheme.vienHop(cmbChiNhanh);
@@ -373,6 +372,31 @@ public class KhachHangPanel extends JPanel {
             if (txtten.getText().trim().isEmpty()) {
                 JOptionPane.showMessageDialog(d, "Vui lòng nhập họ và tên.");
                 return;
+            }
+            String loi = KiemTraDuLieu.loiSdt(txtsdt.getText());
+            if (loi == null) {
+                loi = KiemTraDuLieu.loiEmail(txtemail.getText());
+            }
+            if (loi == null) {
+                loi = KiemTraDuLieu.loiCccd(txtcccd.getText());
+            }
+            if (loi == null) {
+                loi = KiemTraDuLieu.loiNgaySinh(txtngaySinh.getText());
+            }
+            if (loi != null) {
+                JOptionPane.showMessageDialog(d, loi);
+                return;
+            }
+            String emailMoi = txtemail.getText().trim();
+            if (!emailMoi.isEmpty()) {
+                for (KhachHang khac : khachHangService.findAllKhachHang()) {
+                    boolean cungKhach = sua && khac.getMaKH().equals(String.valueOf(model.getValueAt(hang, 0)));
+                    if (!cungKhach && emailMoi.equalsIgnoreCase(khac.getEmail() == null ? "" : khac.getEmail().trim())) {
+                        JOptionPane.showMessageDialog(d, "Email đã được dùng cho khách hàng " + khac.getMaKH()
+                                + " - " + khac.getHoTen() + ".");
+                        return;
+                    }
+                }
             }
             String maKH = sua ? String.valueOf(model.getValueAt(hang, 0)) : String.format("%04d", demMa);
             KhachHang kh = sua ? khachHangService.findById(maKH) : new KhachHang();

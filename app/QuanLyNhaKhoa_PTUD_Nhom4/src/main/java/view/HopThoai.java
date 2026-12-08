@@ -28,6 +28,8 @@ public class HopThoai extends JDialog {
 
     private final JPanel pnlLuoi = new JPanel(new GridBagLayout());
     private final List<JComponent> batBuoc = new ArrayList<JComponent>();
+    private final List<JComponent> kiemTraThem = new ArrayList<JComponent>();
+    private final List<java.util.function.Function<JComponent, String>> quyTac = new ArrayList<>();
     private int dong;
     private Runnable khiLuu;
 
@@ -116,6 +118,11 @@ public class HopThoai extends JDialog {
         return txt;
     }
 
+    public void rangBuoc(JTextField txt, java.util.function.Function<String, String> kiemTra) {
+        kiemTraThem.add(txt);
+        quyTac.add(c -> kiemTra.apply(((JTextField) c).getText().trim()));
+    }
+
     public JTextField chuGoiY(String nhan, String goiY, boolean batBuocTruong) {
         ONhap t = new ONhap(goiY, 24);
         them(nhan, t, t, batBuocTruong);
@@ -200,6 +207,14 @@ public class HopThoai extends JDialog {
             if (c instanceof JComboBox && (((JComboBox<?>) c).getSelectedItem() == null
                     || String.valueOf(((JComboBox<?>) c).getSelectedItem()).trim().isEmpty())) {
                 JOptionPane.showMessageDialog(this, "Vui lòng nhập đủ các trường bắt buộc.");
+                return false;
+            }
+        }
+        for (int i = 0; i < kiemTraThem.size(); i++) {
+            String loi = quyTac.get(i).apply(kiemTraThem.get(i));
+            if (loi != null) {
+                JOptionPane.showMessageDialog(this, loi);
+                kiemTraThem.get(i).requestFocus();
                 return false;
             }
         }
