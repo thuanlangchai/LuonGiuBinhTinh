@@ -223,18 +223,4 @@ public class HopThoai extends JDialog {
         }
         return true;
     }
-
-    private void xoaO() {
-        for (Component component : pnlLuoi.getComponents()) {
-            if (component instanceof JTextField) {
-                ((JTextField) component).setText("");
-            }
-            if (component instanceof JScrollPane) {
-                Component view = ((JScrollPane) component).getViewport().getView();
-                if (view instanceof JTextArea) {
-                    ((JTextArea) view).setText("");
-                }
-            }
-        }
-    }
 }

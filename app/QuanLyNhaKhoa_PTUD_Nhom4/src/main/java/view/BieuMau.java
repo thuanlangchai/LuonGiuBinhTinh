@@ -285,6 +285,12 @@ public final class BieuMau {
         }
         hopThoai.them("Ngày", pnlNgay, null, true);
         JTextField txtMa = hopThoai.chu("Mã lịch", gia(cu, 0), true);
+        if (cu == null) {
+            txtMa.setText(DanhMucDb.sinhMaTuDong("thoigian"));
+        }
+        txtMa.setEditable(false);
+        txtMa.setFocusable(false);
+        txtMa.setBackground(new Color(240, 240, 240));
         JTextField txtBatDau = hopThoai.chu("Giờ bắt đầu", gia(cu, 2).isEmpty() ? "08:00" : gia(cu, 2), true);
         JTextField txtKetThuc = hopThoai.chu("Giờ kết thúc", gia(cu, 3).isEmpty() ? "17:00" : gia(cu, 3), true);
         JComboBox<String> cmbBacSi = hopThoai.chonVoiNut("Bác sĩ", true, DuLieuMau.dsBacSi());
