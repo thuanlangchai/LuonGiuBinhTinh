@@ -33,7 +33,7 @@ public class DsToaThuocPanel extends JPanel {
         "Hình thức TT", "Nhận tại PK", "Ghi chú", "Thành tiền", "Ngày tạo"
     };
 
-    private final DefaultTableModel model = ViewTheme.taoModel(COT, true, true);
+    private final DefaultTableModel model = ViewTheme.taoModel(COT, false, true);
     private final JTable tblBang = new JTable(model);
     private final JTextField txtTim = new ONhap("", 24);
     private final JLabel lblNhanDem = new JLabel();
@@ -100,6 +100,7 @@ public class DsToaThuocPanel extends JPanel {
         scrBang.setPreferredSize(new Dimension(400, 220));
         scrBang.setBorder(BorderFactory.createLineBorder(ViewTheme.VIEN));
         scrBang.getViewport().setBackground(ViewTheme.TRANG);
+        ViewTheme.canBangTheoKhung(scrBang, tblBang);
         lblNhanDem.setFont(ViewTheme.FONT_NHO);
         lblNhanDem.setForeground(ViewTheme.CHU_NHAT);
 
@@ -142,7 +143,7 @@ public class DsToaThuocPanel extends JPanel {
     public void lamMoi() {
         model.setRowCount(0);
         for (ToaThuocView toaThuoc : ToaThuocDuLieu.tatCa()) {
-            model.addRow(ViewTheme.dongBang(dongToa(toaThuoc), true, true));
+            model.addRow(ViewTheme.dongBang(dongToa(toaThuoc), false, true));
         }
         int soLuong = ToaThuocDuLieu.tatCa().size();
         lblNhanDem.setText(ViewTheme.demDong(soLuong == 0 ? 0 : 1, soLuong, soLuong));
@@ -168,7 +169,7 @@ public class DsToaThuocPanel extends JPanel {
             public boolean include(Entry<? extends DefaultTableModel, ? extends Integer> entry) {
                 if (cmbKhach.getSelectedIndex() > 0) {
                     String maKH = khach.length() >= 4 ? khach.substring(0, 4) : khach;
-                    if (!maKH.equals(String.valueOf(entry.getValue(2)))) {
+                    if (!maKH.equals(String.valueOf(entry.getValue(1)))) {
                         return false;
                     }
                 }
@@ -176,7 +177,7 @@ public class DsToaThuocPanel extends JPanel {
                     return true;
                 }
                 String khoa = tuKhoa.toLowerCase();
-                for (int i = 1; i < entry.getValueCount() - 1; i++) {
+                for (int i = 0; i < entry.getValueCount() - 1; i++) {
                     Object giaTri = entry.getValue(i);
                     if (giaTri != null && giaTri.toString().toLowerCase().contains(khoa)) {
                         return true;
@@ -206,7 +207,7 @@ public class DsToaThuocPanel extends JPanel {
         if (hangModel < 0 || hangModel >= model.getRowCount()) {
             return null;
         }
-        return ToaThuocDuLieu.theoMa(String.valueOf(model.getValueAt(hangModel, 1)));
+        return ToaThuocDuLieu.theoMa(String.valueOf(model.getValueAt(hangModel, 0)));
     }
 
     private void moChiTiet(ToaThuocView toaThuoc) {
@@ -251,6 +252,8 @@ public class DsToaThuocPanel extends JPanel {
         ViewTheme.trangTriBang(tblChiTiet);
         JScrollPane scrChiTiet = new JScrollPane(tblChiTiet);
         scrChiTiet.setBorder(BorderFactory.createTitledBorder("Chi tiết thuốc"));
+        scrChiTiet.getViewport().setBackground(ViewTheme.TRANG);
+        ViewTheme.canBangTheoKhung(scrChiTiet, tblChiTiet);
 
         JPanel pnlTong = new JPanel(new FlowLayout(FlowLayout.RIGHT, 18, 4));
         pnlTong.setBackground(ViewTheme.TRANG);

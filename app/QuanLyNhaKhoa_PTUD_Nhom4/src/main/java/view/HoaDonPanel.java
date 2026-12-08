@@ -41,7 +41,7 @@ public class HoaDonPanel extends JPanel {
 
     private final KeHoachDieuTriPanel keHoach;
     private final PhieuTienPanel phieuThu;
-    private final DefaultTableModel model = ViewTheme.taoModel(COT, true, true);
+    private final DefaultTableModel model = ViewTheme.taoModel(COT, false, true);
     private final JTable tblBang = new JTable(model);
     private final JTextField txtTim = new ONhap("", 24);
     private final JLabel lblDem = new JLabel();
@@ -111,6 +111,7 @@ public class HoaDonPanel extends JPanel {
         scbBang.setPreferredSize(new Dimension(400, 220));
         scbBang.setBorder(BorderFactory.createLineBorder(ViewTheme.VIEN));
         scbBang.getViewport().setBackground(ViewTheme.TRANG);
+        ViewTheme.canBangTheoKhung(scbBang, tblBang);
         lblDem.setFont(ViewTheme.FONT_NHO);
         lblDem.setForeground(ViewTheme.CHU_NHAT);
 
@@ -136,7 +137,7 @@ public class HoaDonPanel extends JPanel {
         model.setRowCount(0);
         List<HoaDonView> danhSach = HoaDonDuLieu.tatCa();
         for (HoaDonView hd : danhSach) {
-            model.addRow(ViewTheme.dongBang(dongHoaDon(hd), true, true));
+            model.addRow(ViewTheme.dongBang(dongHoaDon(hd), false, true));
         }
         lblDem.setText(ViewTheme.demDong(danhSach.isEmpty() ? 0 : 1, danhSach.size(), danhSach.size()));
     }
@@ -215,8 +216,12 @@ public class HoaDonPanel extends JPanel {
         JButton btnLuu = new JButton("+ Thêm");
         ViewTheme.nutXam(btnBoQua);
         ViewTheme.nutChinh(btnLuu);
+        final boolean[] dangLuu = {false};
         btnBoQua.addActionListener(e -> d.dispose());
         btnLuu.addActionListener(e -> {
+            if (dangLuu[0]) {
+                return;
+            }
             String ma = maKhach(String.valueOf(cmbKhach.getSelectedItem()));
             String ten = tenKhach(String.valueOf(cmbKhach.getSelectedItem()));
             List<HangDT> goc = keHoach.hangChuaXuat(ma);
@@ -238,6 +243,8 @@ public class HoaDonPanel extends JPanel {
                 JOptionPane.showMessageDialog(d, "Chọn ít nhất một dịch vụ để lập hóa đơn.");
                 return;
             }
+            dangLuu[0] = true;
+            btnLuu.setEnabled(false);
             String keHoachTen = chiTiet.get(0).keHoach;
             HoaDonView hd = HoaDonDuLieu.them(
                     txtNgay.getText().trim(), ma, ten, keHoachTen,
@@ -246,6 +253,8 @@ public class HoaDonPanel extends JPanel {
                     txtGhiChu.getText().trim(),
                     chiTiet, maChiTiet);
             if (hd == null) {
+                dangLuu[0] = false;
+                btnLuu.setEnabled(true);
                 JOptionPane.showMessageDialog(d, "Không lập được hóa đơn.");
                 return;
             }
@@ -298,14 +307,11 @@ public class HoaDonPanel extends JPanel {
                 JOptionPane.showMessageDialog(h, "Số tiền thu vượt quá số tiền còn nợ.");
                 return;
             }
-            if ("Đã chi trả".equals(cboTrangThai.getSelectedItem())) {
-                HoaDonDuLieu.thuTien(hd, tien);
-            }
+            HoaDonDuLieu.thuTien(hd, tien, txtNgayThu.getText().trim(),
+                    txtLyDo.getText().trim(), String.valueOf(cmbHinhThuc.getSelectedItem()),
+                    String.valueOf(cboTrangThai.getSelectedItem()));
             if (phieuThu != null) {
-                phieuThu.themPhieu(txtNgayThu.getText().trim(), hd.maKh, hd.tenKh,
-                        txtLyDo.getText().trim(), ViewTheme.tien(tien),
-                        String.valueOf(cmbHinhThuc.getSelectedItem()),
-                        String.valueOf(cboTrangThai.getSelectedItem()));
+                phieuThu.taiLai();
             }
             keHoach.lamMoiBang();
             lamMoi();
@@ -387,6 +393,8 @@ public class HoaDonPanel extends JPanel {
         ViewTheme.trangTriBang(tblTable);
         JScrollPane scbCuon = new JScrollPane(tblTable);
         scbCuon.setBorder(BorderFactory.createTitledBorder("Chi tiết dịch vụ"));
+        scbCuon.getViewport().setBackground(ViewTheme.TRANG);
+        ViewTheme.canBangTheoKhung(scbCuon, tblTable);
 
         JPanel pnlTong = new JPanel(new FlowLayout(FlowLayout.RIGHT, 18, 4));
         pnlTong.setBackground(ViewTheme.TRANG);
@@ -449,7 +457,7 @@ public class HoaDonPanel extends JPanel {
         if (hangModel < 0 || hangModel >= model.getRowCount()) {
             return null;
         }
-        return HoaDonDuLieu.theoMa(String.valueOf(model.getValueAt(hangModel, 1)));
+        return HoaDonDuLieu.theoMa(String.valueOf(model.getValueAt(hangModel, 0)));
     }
 
     private static Object[] dongHoaDon(HoaDonView hd) {

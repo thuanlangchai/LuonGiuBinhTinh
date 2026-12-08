@@ -2,7 +2,6 @@ package view;
 
 import entity.KhachHang;
 import entity.NhaCungCap;
-import entity.NhanVien;
 import entity.PhieuChi;
 import entity.PhieuThu;
 import entity.Refs;
@@ -52,7 +51,7 @@ public class PhieuTienPanel extends JPanel {
         String[] cot = laPhieuThu
                 ? new String[]{"Mã", "Ngày thu", "Mã KH", "Khách hàng", "Lý do", "Số tiền", "Hình thức thanh toán", "Trạng thái", "Bác sĩ", "Phụ tá", "Người giới thiệu", "Ngày tạo", "Người tạo"}
                 : new String[]{"Mã phiếu chi", "Nhà cung cấp", "Loại chi tiêu", "Lý do chi", "Số tiền", "Ngày chi", "Hình thức thanh toán", "Trạng thái", "Ngày tạo", "Người tạo"};
-        model = ViewTheme.taoModel(cot, true, true);
+        model = ViewTheme.taoModel(cot, false, true);
         tblBang = new JTable(model);
         ViewTheme.trangTriBang(tblBang);
         ViewTheme.ganThaoTac(tblBang, this::xuLy);
@@ -87,6 +86,7 @@ public class PhieuTienPanel extends JPanel {
         scrBang.setPreferredSize(new Dimension(400, laPhieuThu ? 180 : 140));
         scrBang.setBorder(BorderFactory.createLineBorder(ViewTheme.VIEN));
         scrBang.getViewport().setBackground(ViewTheme.TRANG);
+        ViewTheme.canBangTheoKhung(scrBang, tblBang);
         lblNhanDem.setFont(ViewTheme.FONT_NHO);
         lblNhanDem.setForeground(ViewTheme.CHU_NHAT);
 
@@ -120,7 +120,7 @@ public class PhieuTienPanel extends JPanel {
                     phieuThu.getNguoiGioiThieu() == null ? "" : phieuThu.getNguoiGioiThieu(),
                     NgayUtil.fmtFull(phieuThu.getNgayTao()),
                     phieuThu.getNguoiTao() == null ? "" : phieuThu.getNguoiTao()
-                }, true, true));
+                }, false, true));
             }
         } else {
             for (PhieuChi phieuChi : chiSvc.findAllPhieuChi()) {
@@ -135,7 +135,7 @@ public class PhieuTienPanel extends JPanel {
                     phieuChi.getTrangThai(),
                     NgayUtil.fmtFull(phieuChi.getNgayTao()),
                     phieuChi.getNguoiTao() == null ? "" : phieuChi.getNguoiTao()
-                }, true, true));
+                }, false, true));
             }
         }
         lblNhanDem.setText(ViewTheme.demDong(model.getRowCount() == 0 ? 0 : 1, model.getRowCount(), model.getRowCount()));
@@ -176,7 +176,7 @@ public class PhieuTienPanel extends JPanel {
             if (JOptionPane.showConfirmDialog(this, "Xóa phiếu này?", "Xác nhận", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
                 return;
             }
-            String ma = String.valueOf(model.getValueAt(hang, 1));
+            String ma = String.valueOf(model.getValueAt(hang, 0));
             if (laPhieuThu) {
                 thuSvc.delete(ma);
             } else {
@@ -187,7 +187,7 @@ public class PhieuTienPanel extends JPanel {
         }
         if ("Xem".equals(lenh)) {
             StringBuilder noiDung = new StringBuilder();
-            for (int c = 1; c < model.getColumnCount() - 1; c++) {
+            for (int c = 0; c < model.getColumnCount() - 1; c++) {
                 noiDung.append(model.getColumnName(c)).append(": ").append(model.getValueAt(hang, c)).append("\n");
             }
             JOptionPane.showMessageDialog(this, noiDung.toString(), "Chi tiết phiếu", JOptionPane.INFORMATION_MESSAGE);
@@ -203,14 +203,14 @@ public class PhieuTienPanel extends JPanel {
                 sua ? "Lưu" : "Thêm");
         if (laPhieuThu) {
             JComboBox<String> cmbKhach = hopThoai.chon("Khách hàng", true, dsKhach());
-            JTextField txtLyDo = hopThoai.chu("Lý do", sua ? String.valueOf(model.getValueAt(hang, 5)) : "", false);
-            JTextField txtTien = hopThoai.chu("Số tiền", sua ? String.valueOf(model.getValueAt(hang, 6)) : "", true);
+            JTextField txtLyDo = hopThoai.chu("Lý do", sua ? String.valueOf(model.getValueAt(hang, 4)) : "", false);
+            JTextField txtTien = hopThoai.chu("Số tiền", sua ? String.valueOf(model.getValueAt(hang, 5)) : "", true);
             JComboBox<String> cmbHinhThuc = hopThoai.chon("Hình thức thanh toán", true, "Tiền mặt", "Thẻ", "Chuyển khoản");
             JComboBox<String> cmbTrangThai = hopThoai.chon("Trạng thái", false, "Đã chi trả", "Chưa chi trả");
             hopThoai.hien(() -> {
                 String chon = String.valueOf(cmbKhach.getSelectedItem());
                 String maKh = chon.contains(" - ") ? chon.substring(0, chon.indexOf(" - ")).trim() : chon;
-                PhieuThu phieuThu = sua ? thuSvc.findById(String.valueOf(model.getValueAt(hang, 1))) : new PhieuThu();
+                PhieuThu phieuThu = sua ? thuSvc.findById(String.valueOf(model.getValueAt(hang, 0))) : new PhieuThu();
                 if (phieuThu == null) {
                     phieuThu = new PhieuThu();
                 }
@@ -236,11 +236,11 @@ public class PhieuTienPanel extends JPanel {
         } else {
             JComboBox<String> cmbNhaCungCap = hopThoai.chon("Nhà cung cấp", true, dsNcc());
             JComboBox<String> cmbLoai = hopThoai.chon("Loại chi tiêu", true, "Vật tư", "Lương", "Labo", "Mặt bằng");
-            JTextField txtLyDo = hopThoai.chu("Lý do chi", sua ? String.valueOf(model.getValueAt(hang, 4)) : "", true);
-            JTextField txtTien = hopThoai.chu("Số tiền", sua ? String.valueOf(model.getValueAt(hang, 5)) : "", true);
+            JTextField txtLyDo = hopThoai.chu("Lý do chi", sua ? String.valueOf(model.getValueAt(hang, 3)) : "", true);
+            JTextField txtTien = hopThoai.chu("Số tiền", sua ? String.valueOf(model.getValueAt(hang, 4)) : "", true);
             JComboBox<String> cmbHinhThuc = hopThoai.chon("Phương thức thanh toán", true, "Tiền mặt", "Thẻ", "Chuyển khoản");
             hopThoai.hien(() -> {
-                PhieuChi phieuChi = sua ? chiSvc.findById(String.valueOf(model.getValueAt(hang, 1))) : new PhieuChi();
+                PhieuChi phieuChi = sua ? chiSvc.findById(String.valueOf(model.getValueAt(hang, 0))) : new PhieuChi();
                 if (phieuChi == null) {
                     phieuChi = new PhieuChi();
                 }
@@ -273,7 +273,7 @@ public class PhieuTienPanel extends JPanel {
         for (KhachHang khachHang : khSvc.findAllKhachHang()) {
             ketQua.add(khachHang.getMaKH() + " - " + khachHang.getHoTen());
         }
-        return ketQua.isEmpty() ? DuLieuMau.KHACH : ketQua.toArray(new String[0]);
+        return ketQua.isEmpty() ? null : ketQua.toArray(new String[0]);
     }
 
     private String[] dsNcc() {

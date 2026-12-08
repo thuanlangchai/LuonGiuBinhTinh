@@ -49,6 +49,8 @@ public final class BieuMau {
             sanPham(cuaSo, cu, luu);
         } else if ("rang".equals(cauHinh.ma)) {
             rang(cuaSo, cu, luu);
+        } else if ("thuoc".equals(cauHinh.ma)) {
+            thuoc(cuaSo, cu, luu);
         } else {
             macDinh(cuaSo, cauHinh, cu, luu);
         }
@@ -86,10 +88,10 @@ public final class BieuMau {
                 sua(cu) ? "Lưu" : "Thêm sản phẩm");
         JTextField txtMa = hopThoai.chu("Mã SP", gia(cu, 0), true);
         txtMa.setText(DanhMucDb.sinhMaTuDong("sanpham"));
-        txtMa.setEditable(false); 
+        txtMa.setEditable(false);
         txtMa.setFocusable(false);
         txtMa.setBackground(new Color(240, 240, 240));
-        
+
         JTextField txtTen = hopThoai.chu("Tên sản phẩm", gia(cu, 1), true);
         JComboBox<String> cmbLoai = hopThoai.chon("Loại", true, DuLieuMau.dsLoaiSanPham());
         chonCombo(cmbLoai, gia(cu, 2));
@@ -104,12 +106,35 @@ public final class BieuMau {
         }));
     }
 
+    private static void thuoc(Window cuaSo, Object[] cu, Luu luu) {
+        HopThoai hopThoai = new HopThoai(cuaSo, sua(cu) ? "Cập nhật thuốc" : "Thêm thuốc",
+                sua(cu) ? "Lưu" : "Thêm thuốc");
+        JTextField txtMa = hopThoai.chu("Mã thuốc", gia(cu, 0), true);
+        txtMa.setText(DanhMucDb.sinhMaTuDong("thuoc"));
+        txtMa.setEditable(false);
+        txtMa.setFocusable(false);
+        txtMa.setBackground(new Color(240, 240, 240));
+
+        JTextField txtTen = hopThoai.chu("Tên thuốc", gia(cu, 1), true);
+        JComboBox<String> cmbLoai = hopThoai.chon("Đơn vị", true, DuLieuMau.dsDonVi());
+        chonCombo(cmbLoai, gia(cu, 2));
+        JTextField txtSoLuong = hopThoai.chu("Giá", gia(cu, 3).isEmpty() ? "" : gia(cu, 3), false);
+        JTextField txtDonGia = hopThoai.chu("Cách dùng", gia(cu, 4).isEmpty() ? "" : gia(cu, 4), false);
+        hopThoai.hien(() -> luu.nhan(new Object[]{
+            txtMa.getText().trim(),
+            txtTen.getText().trim(),
+            maTuCombo(cmbLoai),
+            txtSoLuong.getText().trim(),
+            txtDonGia.getText().trim()
+        }));
+    }
+
     private static void rang(Window cuaSo, Object[] cu, Luu luu) {
         HopThoai hopThoai = new HopThoai(cuaSo, sua(cu) ? "Cập nhật răng" : "Thêm răng",
                 sua(cu) ? "Lưu" : "Thêm răng");
         JTextField txtMa = hopThoai.chu("Mã răng", gia(cu, 0), true);
         txtMa.setText(DanhMucDb.sinhMaTuDong("rang"));
-        txtMa.setEditable(false); 
+        txtMa.setEditable(false);
         txtMa.setFocusable(false);
         txtMa.setBackground(new Color(240, 240, 240));
         JTextField txtTen = hopThoai.chu("Tên răng", gia(cu, 1), false);
@@ -153,10 +178,10 @@ public final class BieuMau {
                 sua(cu) ? "Lưu" : "Thêm dịch vụ");
         JTextField txtMa = hopThoai.chu("Mã dịch vụ", gia(cu, 0), true);
         txtMa.setText(DanhMucDb.sinhMaTuDong("dichvu"));
-        txtMa.setEditable(false); 
+        txtMa.setEditable(false);
         txtMa.setFocusable(false);
         txtMa.setBackground(new Color(240, 240, 240));
-        
+
         JComboBox<String> cmbNhom = hopThoai.chonVoiNut("Nhóm dịch vụ", true, DuLieuMau.dsNhomDv());
         if (!gia(cu, 1).isEmpty()) {
             cmbNhom.setSelectedItem(gia(cu, 1));
@@ -181,10 +206,10 @@ public final class BieuMau {
                 sua(cu) ? "Lưu" : "Thêm nhân viên");
         JTextField txtMa = hopThoai.chu("Mã nhân viên", gia(cu, 0), true);
         txtMa.setText(DanhMucDb.sinhMaTuDong("nhanvien"));
-        txtMa.setEditable(false); 
+        txtMa.setEditable(false);
         txtMa.setFocusable(false);
         txtMa.setBackground(new Color(240, 240, 240));
-        
+
         JTextField txtChucDanh = hopThoai.chuGoiY("Chức danh", "Bs, Ths, Ts ...", false);
         txtChucDanh.setText(gia(cu, 1));
         JTextField txtTen = hopThoai.chu("Họ và tên", gia(cu, 2), true);
@@ -219,7 +244,7 @@ public final class BieuMau {
                 sua(cu) ? "Lưu" : "Thêm loại răng");
         JTextField txtMa = hopThoai.chu("Mã loại răng", gia(cu, 0), true);
         txtMa.setText(DanhMucDb.sinhMaTuDong("loairang"));
-        txtMa.setEditable(false); 
+        txtMa.setEditable(false);
         txtMa.setFocusable(false);
         txtMa.setBackground(new Color(240, 240, 240));
         JTextField txtTen = hopThoai.chu("Tên loại răng", gia(cu, 1), true);
@@ -348,7 +373,7 @@ public final class BieuMau {
                 sua(cu) ? "Lưu" : "Thêm loại sản phẩm");
         JTextField txtMa = hopThoai.chu("Mã loại", gia(cu, 0), true);
         txtMa.setText(DanhMucDb.sinhMaTuDong("loaisanpham"));
-        txtMa.setEditable(false); 
+        txtMa.setEditable(false);
         txtMa.setFocusable(false);
         txtMa.setBackground(new Color(240, 240, 240));
         JTextField txtTen = hopThoai.chu("Tên loại sản phẩm", gia(cu, 1), true);
@@ -386,7 +411,5 @@ public final class BieuMau {
             String.valueOf(cmbTrangThai.getSelectedItem())
         }));
     }
-    
-    
 
 }

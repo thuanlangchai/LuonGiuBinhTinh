@@ -2,6 +2,7 @@ package view;
 
 import entity.KhachHang;
 import entity.NhanVien;
+import entity.NhomKhachHang;
 import java.awt.BorderLayout;
 import java.awt.Dialog;
 import java.awt.Dimension;
@@ -71,31 +72,21 @@ public class KhachHangPanel extends JPanel {
         pnlthe.setBackground(ViewTheme.TRANG);
         pnlthe.setBorder(new EmptyBorder(12, 14, 12, 14));
 
-        JLabel tieuDe = ViewTheme.tieuDeTrang("Khách hàng");
-        JButton btnXuat = new JButton("Xuất Excel");
+        JLabel tieuDe = ViewTheme.tieuDeTrang("Khách hàng");        
         JButton btnToa = new JButton("Toa thuốc");
         JButton btnThem = new JButton("Thêm khách hàng");
-        JComboBox<String> cmbHienThi = new JComboBox<String>(new String[]{"Hiển thị", "Tất cả cột", "Cột chính"});
-        JComboBox<String> cmbDang = new JComboBox<String>(new String[]{"Dạng", "Bảng", "Thẻ"});
-        ViewTheme.nutXam(btnXuat);
         ViewTheme.nutXanh(btnToa);
         ViewTheme.nutCam(btnThem);
-        ViewTheme.vienHop(cmbHienThi);
-        ViewTheme.vienHop(cmbDang);
         btnThem.addActionListener(e -> moForm(-1));
-        btnToa.addActionListener(e -> moToaChoKhach());
-        btnXuat.addActionListener(e -> JOptionPane.showMessageDialog(this, "Đã chuẩn bị dữ liệu khách hàng để xuất Excel."));
+        btnToa.addActionListener(e -> moToaChoKhach());        
 
         JPanel pnlDau = new JPanel(new BorderLayout());
         pnlDau.setOpaque(false);
         pnlDau.add(tieuDe, BorderLayout.WEST);
         JPanel pnlPhai = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         pnlPhai.setOpaque(false);
-        pnlPhai.add(btnXuat);
         pnlPhai.add(btnToa);
         pnlPhai.add(btnThem);
-        pnlPhai.add(cmbHienThi);
-        pnlPhai.add(cmbDang);
         pnlDau.add(pnlPhai, BorderLayout.EAST);
 
         ViewTheme.vienNhap(txtTim);
@@ -104,14 +95,6 @@ public class KhachHangPanel extends JPanel {
         ViewTheme.nutChinh(btnTim);
         btnTim.addActionListener(e -> loc());
         txtTim.addActionListener(e -> loc());
-
-        JComboBox<String> cmbPhanLoai = hop("Phân loại", "Tất cả", "Mới", "Cũ");
-        JComboBox<String> cmbBacSiLoc = hop("Bác sĩ", "Tất cả", "Lê Trần Quang Thanh", "Hồ Văn Khánh");
-        JComboBox<String> cmbNhan = hop("Nhãn", "Tất cả", "Nhổ răng khôn", "Chỉnh nha");
-        JComboBox<String> cmbTrangThai = hop("Trạng thái điều trị", "Tất cả", "Đang điều trị", "Hoàn tất");
-        JComboBox<String> cmbDichVu = hop("Dịch vụ", "Tất cả", "Thăm khám", "Cạo vôi");
-        JButton btnMore = new JButton("More");
-        ViewTheme.nutChinh(btnMore);
 
         panelLocThem.setOpaque(false);
         panelLocThem.setVisible(false);
@@ -128,26 +111,20 @@ public class KhachHangPanel extends JPanel {
         JButton btnLess = new JButton("Less");
         ViewTheme.nutChinh(btnLess);
         panelLocThem.add(btnLess);
-        btnMore.addActionListener(e -> panelLocThem.setVisible(true));
         btnLess.addActionListener(e -> panelLocThem.setVisible(false));
 
         JPanel pnlDong1 = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
         pnlDong1.setOpaque(false);
         pnlDong1.add(txtTim);
         pnlDong1.add(btnTim);
-        pnlDong1.add(cmbPhanLoai);
-        pnlDong1.add(cmbBacSiLoc);
-        pnlDong1.add(cmbNhan);
-        pnlDong1.add(cmbTrangThai);
-        pnlDong1.add(cmbDichVu);
-        pnlDong1.add(btnMore);
+
 
         JPanel pnlVungLoc = new JPanel(new BorderLayout());
         pnlVungLoc.setOpaque(false);
         pnlVungLoc.add(pnlDong1, BorderLayout.NORTH);
         pnlVungLoc.add(panelLocThem, BorderLayout.CENTER);
 
-        model = ViewTheme.taoModel(COT, true, true);
+        model = ViewTheme.taoModel(COT, false, true);
         bang = new JTable(model);
         ViewTheme.trangTriBang(bang);
         ViewTheme.ganThaoTac(bang, (lenh, hang) -> xuLy(lenh, hang));
@@ -165,6 +142,7 @@ public class KhachHangPanel extends JPanel {
         scrBang.setBorder(BorderFactory.createLineBorder(ViewTheme.VIEN));
         scrBang.setPreferredSize(new Dimension(400, 220));
         scrBang.getViewport().setBackground(ViewTheme.TRANG);
+        ViewTheme.canBangTheoKhung(scrBang, bang);
 
         lblDem.setFont(ViewTheme.FONT_NHO);
         lblDem.setForeground(ViewTheme.CHU_NHAT);
@@ -217,7 +195,7 @@ public class KhachHangPanel extends JPanel {
         model.setRowCount(0);
         int max = 0;
         for (KhachHang kh : ds) {
-            model.addRow(ViewTheme.dongBang(dongTuEntity(kh), true, true));
+            model.addRow(ViewTheme.dongBang(dongTuEntity(kh), false, true));
             try {
                 max = Math.max(max, Integer.parseInt(kh.getMaKH()));
             } catch (Exception ignored) {
@@ -278,7 +256,7 @@ public class KhachHangPanel extends JPanel {
             return;
         }
         int modelHang = bang.convertRowIndexToModel(hang);
-        String maKH = String.valueOf(model.getValueAt(modelHang, 1));
+        String maKH = String.valueOf(model.getValueAt(modelHang, 0));
         if (moToaThuoc != null) {
             moToaThuoc.accept(maKH);
         }
@@ -287,7 +265,7 @@ public class KhachHangPanel extends JPanel {
     private void xuLy(String lenh, int hang) {
         if ("Xóa".equals(lenh)) {
             if (JOptionPane.showConfirmDialog(this, "Xóa khách hàng này?", "Xác nhận", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
-                String ma = String.valueOf(model.getValueAt(hang, 1));
+                String ma = String.valueOf(model.getValueAt(hang, 0));
                 try {
                     khachHangService.delete(ma);
                     taiLai();
@@ -307,12 +285,12 @@ public class KhachHangPanel extends JPanel {
     private void moHoSo(int hang) {
         if (moKeHoach != null) {
             moKeHoach.mo(
+                    String.valueOf(model.getValueAt(hang, 0)),
                     String.valueOf(model.getValueAt(hang, 1)),
-                    String.valueOf(model.getValueAt(hang, 2)),
+                    String.valueOf(model.getValueAt(hang, 4)),
                     String.valueOf(model.getValueAt(hang, 5)),
                     String.valueOf(model.getValueAt(hang, 6)),
-                    String.valueOf(model.getValueAt(hang, 7)),
-                    String.valueOf(model.getValueAt(hang, 12)));
+                    String.valueOf(model.getValueAt(hang, 11)));
         }
     }
 
@@ -325,20 +303,20 @@ public class KhachHangPanel extends JPanel {
         pnlNoi.setBackground(ViewTheme.TRANG);
         pnlNoi.setBorder(new EmptyBorder(12, 16, 12, 16));
 
-        JTextField txtma = oForm(sua ? String.valueOf(model.getValueAt(hang, 1)) : String.format("%04d", demMa));
+        JTextField txtma = oForm(sua ? String.valueOf(model.getValueAt(hang, 0)) : String.format("%04d", demMa));
         txtma.setEditable(false);
-        JTextField txtten = oForm(sua ? String.valueOf(model.getValueAt(hang, 2)) : "");
-        JTextField txtsdt = oForm(sua ? String.valueOf(model.getValueAt(hang, 5)) : "");
-        JTextField txtemail = oForm(sua ? String.valueOf(model.getValueAt(hang, 6)) : "");
-        JTextField txtcccd = oForm(sua ? String.valueOf(model.getValueAt(hang, 8)) : "");
+        JTextField txtten = oForm(sua ? String.valueOf(model.getValueAt(hang, 1)) : "");
+        JTextField txtsdt = oForm(sua ? String.valueOf(model.getValueAt(hang, 4)) : "");
+        JTextField txtemail = oForm(sua ? String.valueOf(model.getValueAt(hang, 5)) : "");
+        JTextField txtcccd = oForm(sua ? String.valueOf(model.getValueAt(hang, 7)) : "");
         JComboBox<String> cmbGioi = new JComboBox<String>(new String[]{"Nam", "Nữ", "Khác"});
         ViewTheme.vienHop(cmbGioi);
         if (sua) {
-            cmbGioi.setSelectedItem(model.getValueAt(hang, 3));
+            cmbGioi.setSelectedItem(model.getValueAt(hang, 2));
         }
-        JTextField txtngaySinh = oForm(sua ? String.valueOf(model.getValueAt(hang, 4)) : "");
-        JTextField txtdiaChi = oForm(sua ? String.valueOf(model.getValueAt(hang, 7)) : "");
-        JTextField txtghi = oForm(sua ? String.valueOf(model.getValueAt(hang, 9)) : "");
+        JTextField txtngaySinh = oForm(sua ? String.valueOf(model.getValueAt(hang, 3)) : "");
+        JTextField txtdiaChi = oForm(sua ? String.valueOf(model.getValueAt(hang, 6)) : "");
+        JTextField txtghi = oForm(sua ? String.valueOf(model.getValueAt(hang, 8)) : "");
         JComboBox<String> cmbChiNhanh = new JComboBox<String>(new String[]{"CN1", "Quang Thanh"});
         ViewTheme.vienHop(cmbChiNhanh);
 
@@ -347,14 +325,19 @@ public class KhachHangPanel extends JPanel {
                 new JComponent[]{txtma, txtten, txtsdt, txtemail, txtcccd, cmbGioi, txtngaySinh, txtdiaChi, txtghi, cmbChiNhanh},
                 new boolean[]{false, true, false, false, false, false, false, false, false, false});
 
-        JTextField txtlyDo = oForm(sua ? String.valueOf(model.getValueAt(hang, 12)) : "");
-        JTextField txttienSu = oForm(sua ? String.valueOf(model.getValueAt(hang, 13)) : "");
-        JTextField txtdiUng = oForm(sua ? String.valueOf(model.getValueAt(hang, 14)) : "");
-        JComboBox<String> cmbNhom = new JComboBox<>(new String[]{"NK01", "NK02", "NK03"});
+        JTextField txtlyDo = oForm(sua ? String.valueOf(model.getValueAt(hang, 11)) : "");
+        JTextField txttienSu = oForm(sua ? String.valueOf(model.getValueAt(hang, 12)) : "");
+        JTextField txtdiUng = oForm(sua ? String.valueOf(model.getValueAt(hang, 13)) : "");
+//        JComboBox<String> cmbNhom = new JComboBox<>(new String[]{"NK01", "NK02", "NK03"});
+        JComboBox<String> cmbNhom = new JComboBox<>();
         JComboBox<String> cmbBacSi = new JComboBox<>();
         JComboBox<String> cmbTuVan = new JComboBox<>();
         cmbBacSi.addItem("");
         cmbTuVan.addItem("");
+        for (NhomKhachHang nkh : danhMucService.findAllNhomKhachHang()) {
+            String nhom = nkh.getMaNhom() + " - " + nkh.getTenNhom();
+            cmbNhom.addItem(nhom);
+        }
         for (NhanVien nv : danhMucService.findAllNhanVien()) {
             String nhan = nv.getMaNhanVien() + " - " + nv.getHoTen();
             cmbBacSi.addItem(nhan);
@@ -363,8 +346,8 @@ public class KhachHangPanel extends JPanel {
         ViewTheme.vienHop(cmbBacSi);
         ViewTheme.vienHop(cmbTuVan);
         if (sua) {
-            chonMa(cmbBacSi, String.valueOf(model.getValueAt(hang, 15)));
-            chonMa(cmbTuVan, String.valueOf(model.getValueAt(hang, 16)));
+            chonMa(cmbBacSi, String.valueOf(model.getValueAt(hang, 14)));
+            chonMa(cmbTuVan, String.valueOf(model.getValueAt(hang, 15)));
         }
 
         JPanel pnlphai = new JPanel(new BorderLayout(0, 12));
@@ -392,7 +375,7 @@ public class KhachHangPanel extends JPanel {
                 JOptionPane.showMessageDialog(d, "Vui lòng nhập họ và tên.");
                 return;
             }
-            String maKH = sua ? String.valueOf(model.getValueAt(hang, 1)) : String.format("%04d", demMa);
+            String maKH = sua ? String.valueOf(model.getValueAt(hang, 0)) : String.format("%04d", demMa);
             KhachHang kh = sua ? khachHangService.findById(maKH) : new KhachHang();
             if (kh == null) {
                 kh = new KhachHang();
@@ -406,7 +389,7 @@ public class KhachHangPanel extends JPanel {
             kh.setDiaChi(txtdiaChi.getText().trim());
             kh.setCccd(txtcccd.getText().trim());
             kh.setGhiChu(txtghi.getText().trim());
-            kh.setNhomKhachHang(entity.Refs.nhomKhach(String.valueOf(cmbNhom.getSelectedItem())));
+            kh.setNhomKhachHang(entity.Refs.nhomKhach(String.valueOf(cmbNhom.getSelectedItem()).substring(0, 4)));
             String cn = String.valueOf(cmbChiNhanh.getSelectedItem());
             kh.setChiNhanh(entity.Refs.chiNhanh(cn.startsWith("CN") ? cn.split(" ")[0] : "CN1"));
             kh.setLyDoKham(txtlyDo.getText().trim());

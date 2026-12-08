@@ -113,6 +113,8 @@ public class ToaThuocPanel extends JPanel {
 		JScrollPane scrBang = new JScrollPane(tblBang);
 		scrBang.setPreferredSize(new Dimension(400, 180));
 		scrBang.setBorder(BorderFactory.createLineBorder(ViewTheme.VIEN));
+		scrBang.getViewport().setBackground(ViewTheme.TRANG);
+		ViewTheme.canBangTheoKhung(scrBang, tblBang);
 
 		ViewTheme.vienNhap(txtGhiChu);
 		ViewTheme.vienHop(cmbHinhThuc);

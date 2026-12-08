@@ -16,7 +16,7 @@ public class KeHoachDieuTri_DAO extends AbstractDAO<KeHoachDieuTri> implements K
             FROM KeHoachDieuTri khdt
             JOIN KhachHang kh ON kh.maKH = khdt.maKH
             LEFT JOIN NhanVien bs ON bs.maNhanVien = khdt.maBacSi
-            LEFT JOIN NhanVien nt ON bs.maNhanVien = khdt.nguoiTao                           
+            LEFT JOIN NhanVien nt ON nt.maNhanVien = khdt.nguoiTao                           
             """;
 
     private final KeHoachDieuTriMapper mapper = new KeHoachDieuTriMapper();

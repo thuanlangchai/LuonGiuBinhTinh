@@ -104,6 +104,7 @@ public class DsKeHoachPanel extends JPanel {
         scrBang.setPreferredSize(new Dimension(400, 240));
         scrBang.setBorder(BorderFactory.createLineBorder(ViewTheme.VIEN));
         scrBang.getViewport().setBackground(ViewTheme.TRANG);
+        ViewTheme.canBangTheoKhung(scrBang, tblBang);
         lblDem.setFont(ViewTheme.FONT_NHO);
         lblDem.setForeground(ViewTheme.CHU_NHAT);
 

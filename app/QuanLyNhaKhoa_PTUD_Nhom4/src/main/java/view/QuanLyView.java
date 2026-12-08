@@ -46,7 +46,7 @@ public class QuanLyView extends JFrame implements DieuHuong {
     private final TaiKhoan_Service taiKhoanService = new TaiKhoan_Service();
 
     public QuanLyView(String tenDangNhap) {
-        this.tenDangNhap = tenDangNhap == null || tenDangNhap.isEmpty() ? "thuan080" : tenDangNhap;
+        this.tenDangNhap = tenDangNhap == null || tenDangNhap.isEmpty() ? null : tenDangNhap;
         this.hoaDon = new HoaDonPanel(keHoach, phieuThu);
         this.keHoach.ganHoaDon(hoaDon);
         this.hoaDon.ganMoPhieuThu(() -> mo("phieuthu"));
