@@ -328,7 +328,6 @@ public class KhachHangPanel extends JPanel {
         JTextField txtlyDo = oForm(sua ? String.valueOf(model.getValueAt(hang, 11)) : "");
         JTextField txttienSu = oForm(sua ? String.valueOf(model.getValueAt(hang, 12)) : "");
         JTextField txtdiUng = oForm(sua ? String.valueOf(model.getValueAt(hang, 13)) : "");
-//        JComboBox<String> cmbNhom = new JComboBox<>(new String[]{"NK01", "NK02", "NK03"});
         JComboBox<String> cmbNhom = new JComboBox<>();
         JComboBox<String> cmbBacSi = new JComboBox<>();
         JComboBox<String> cmbTuVan = new JComboBox<>();

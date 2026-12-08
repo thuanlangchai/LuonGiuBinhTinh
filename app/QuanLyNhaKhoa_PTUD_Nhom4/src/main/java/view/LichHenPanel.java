@@ -1,6 +1,5 @@
 package view;
 
-import view.*;
 import entity.KhachHang;
 import entity.LichHen;
 import entity.NhanVien;
