@@ -1,7 +1,6 @@
 package service.impl;
 
-import database.BusinessException;
-import database.Transactions;
+import database.BusinessException;import database.Transactions;
 import entity.ChiTietNhapKho;
 import entity.ChiTietXuatKho;
 import entity.NhaCungCap;
@@ -112,21 +111,31 @@ public class Kho_Service implements Kho_IService {
         if (phieu == null) {
             return null;
         }
+        if (phieu.getNgayNhap() == null || phieu.getLyDo() == null || phieu.getLyDo().isBlank()) {
+            throw new BusinessException("Vui lòng nhập ngày nhập kho và lý do.");
+        }
+        if (chiTiet == null || chiTiet.isEmpty()) {
+            throw new BusinessException("Vui lòng thêm ít nhất một dòng hàng.");
+        }
         int[] ketQua = new int[1];
         Transactions.run(() -> {
-            phieu.setChiTiet(chiTiet == null ? List.of() : chiTiet);
+            for (ChiTietNhapKho dong : chiTiet) {
+                String maSp = Refs.maSp(dong.getSanPham());
+                if (Refs.blank(maSp)) {
+                    throw new BusinessException("Chi tiết nhập kho thiếu sản phẩm.");
+                }
+                if (dong.getSoLuong() <= 0) {
+                    throw new BusinessException("Số lượng nhập kho phải lớn hơn 0.");
+                }
+            }
+            phieu.setChiTiet(chiTiet);
             ketQua[0] = nhapDao.add(phieu);
-            if (chiTiet != null) {
-                for (ChiTietNhapKho dong : chiTiet) {
-                    String maSp = Refs.maSp(dong.getSanPham());
-                    if (Refs.blank(maSp)) {
-                        throw new BusinessException("Chi tiết nhập kho thiếu sản phẩm.");
-                    }
-                    dong.setPhieuNhapKho(Refs.phieuNhap(phieu.getMaPhieuNhap()));
-                    ctNhapDao.add(dong);
-                    if (sanPhamDao.congTon(maSp, dong.getSoLuong()) == 0) {
-                        throw new BusinessException("Sản phẩm không tồn tại: " + maSp);
-                    }
+            for (ChiTietNhapKho dong : chiTiet) {
+                String maSp = Refs.maSp(dong.getSanPham());
+                dong.setPhieuNhapKho(Refs.phieuNhap(phieu.getMaPhieuNhap()));
+                ctNhapDao.add(dong);
+                if (sanPhamDao.congTon(maSp, dong.getSoLuong()) == 0) {
+                    throw new BusinessException("Sản phẩm không tồn tại: " + maSp);
                 }
             }
         });
@@ -138,26 +147,31 @@ public class Kho_Service implements Kho_IService {
         if (phieu == null) {
             return null;
         }
+        if (phieu.getNgayXuat() == null || phieu.getLyDo() == null || phieu.getLyDo().isBlank()) {
+            throw new BusinessException("Vui lòng nhập ngày xuất kho và lý do.");
+        }
+        if (chiTiet == null || chiTiet.isEmpty()) {
+            throw new BusinessException("Vui lòng thêm ít nhất một dòng hàng.");
+        }
         int[] ketQua = new int[1];
         Transactions.run(() -> {
-            if (chiTiet != null) {
-                for (ChiTietXuatKho dong : chiTiet) {
-                    String maSp = Refs.maSp(dong.getSanPham());
-                    if (Refs.blank(maSp)) {
-                        throw new BusinessException("Chi tiết xuất kho thiếu sản phẩm.");
-                    }
-                    if (sanPhamDao.truTon(maSp, dong.getSoLuong()) == 0) {
-                        throw new BusinessException("Xuất vượt tồn kho hoặc sản phẩm không tồn tại: " + maSp);
-                    }
+            for (ChiTietXuatKho dong : chiTiet) {
+                String maSp = Refs.maSp(dong.getSanPham());
+                if (Refs.blank(maSp)) {
+                    throw new BusinessException("Chi tiết xuất kho thiếu sản phẩm.");
+                }
+                if (dong.getSoLuong() <= 0) {
+                    throw new BusinessException("Số lượng xuất kho phải lớn hơn 0.");
+                }
+                if (sanPhamDao.truTon(maSp, dong.getSoLuong()) == 0) {
+                    throw new BusinessException("Xuất vượt tồn kho hoặc sản phẩm không tồn tại: " + maSp);
                 }
             }
-            phieu.setChiTiet(chiTiet == null ? List.of() : chiTiet);
+            phieu.setChiTiet(chiTiet);
             ketQua[0] = xuatDao.add(phieu);
-            if (chiTiet != null) {
-                for (ChiTietXuatKho dong : chiTiet) {
-                    dong.setPhieuXuatKho(Refs.phieuXuat(phieu.getMaPhieuXuat()));
-                    ctXuatDao.add(dong);
-                }
+            for (ChiTietXuatKho dong : chiTiet) {
+                dong.setPhieuXuatKho(Refs.phieuXuat(phieu.getMaPhieuXuat()));
+                ctXuatDao.add(dong);
             }
         });
         return ketQua[0];

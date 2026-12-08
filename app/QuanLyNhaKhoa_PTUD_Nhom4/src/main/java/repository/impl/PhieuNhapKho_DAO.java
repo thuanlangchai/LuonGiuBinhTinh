@@ -35,9 +35,17 @@ public class PhieuNhapKho_DAO extends AbstractDAO<PhieuNhapKho> implements Phieu
 
     @Override
     public Integer add(PhieuNhapKho entity) {
+        if (entity.getMaPhieuNhap() == null || entity.getMaPhieuNhap().isBlank()) {
+            entity.setMaPhieuNhap(maMoi());
+        }
         return execute("INSERT INTO PhieuNhapKho(maPhieuNhap,ngayNhap,loaiVatTu,maNhaCungCap,lyDo,fileExcel,ngayTao,nguoiTao) VALUES(?,?,?,?,?,?,?,?)",
                 entity.getMaPhieuNhap(), entity.getNgayNhap(), entity.getLoaiVatTu(), Refs.maNcc(entity.getNhaCungCap()),
                 entity.getLyDo(), entity.getFileExcel(), entity.getNgayTao(), Refs.maNv(entity.getNguoiTao()));
+    }
+
+    private String maMoi() {
+        long so = queryLong("SELECT ISNULL(MAX(TRY_CAST(SUBSTRING(maPhieuNhap, 3, 8) AS INT)), 0) FROM PhieuNhapKho WHERE maPhieuNhap LIKE 'PN%'");
+        return String.format("PN%02d", so + 1);
     }
 
     @Override

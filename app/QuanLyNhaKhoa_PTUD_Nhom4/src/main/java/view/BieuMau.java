@@ -87,7 +87,9 @@ public final class BieuMau {
         HopThoai hopThoai = new HopThoai(cuaSo, sua(cu) ? "Cập nhật sản phẩm" : "Thêm sản phẩm",
                 sua(cu) ? "Lưu" : "Thêm sản phẩm");
         JTextField txtMa = hopThoai.chu("Mã SP", gia(cu, 0), true);
-        txtMa.setText(DanhMucDb.sinhMaTuDong("sanpham"));
+        if (cu == null) {
+            txtMa.setText(DanhMucDb.sinhMaTuDong("sanpham"));
+        }
         txtMa.setEditable(false);
         txtMa.setFocusable(false);
         txtMa.setBackground(new Color(240, 240, 240));
@@ -95,7 +97,11 @@ public final class BieuMau {
         JTextField txtTen = hopThoai.chu("Tên sản phẩm", gia(cu, 1), true);
         JComboBox<String> cmbLoai = hopThoai.chon("Loại", true, DuLieuMau.dsLoaiSanPham());
         chonCombo(cmbLoai, gia(cu, 2));
-        JTextField txtSoLuong = hopThoai.chu("Số lượng", gia(cu, 3).isEmpty() ? "0" : gia(cu, 3), false);
+        JTextField txtSoLuong = hopThoai.chu("Số lượng (chỉ đổi qua nhập/xuất kho)",
+                gia(cu, 3).isEmpty() ? "0" : gia(cu, 3), false);
+        txtSoLuong.setEditable(false);
+        txtSoLuong.setFocusable(false);
+        txtSoLuong.setBackground(new Color(240, 240, 240));
         JTextField txtDonGia = hopThoai.chu("Đơn giá", gia(cu, 4).isEmpty() ? "0" : gia(cu, 4), false);
         hopThoai.hien(() -> luu.nhan(new Object[]{
             txtMa.getText().trim(),

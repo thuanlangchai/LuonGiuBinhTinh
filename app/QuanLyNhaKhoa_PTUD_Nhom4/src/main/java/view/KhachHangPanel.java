@@ -1,5 +1,6 @@
 package view;
 
+import entity.ChiNhanh;
 import entity.KhachHang;
 import entity.NhanVien;
 import entity.NhomKhachHang;
@@ -45,6 +46,7 @@ public class KhachHangPanel extends JPanel {
 
     @FunctionalInterface
     public interface MoHoSoKeHoach {
+
         void mo(String ma, String ten, String sdt, String email, String diaChi, String lyDo);
     }
 
@@ -72,13 +74,13 @@ public class KhachHangPanel extends JPanel {
         pnlthe.setBackground(ViewTheme.TRANG);
         pnlthe.setBorder(new EmptyBorder(12, 14, 12, 14));
 
-        JLabel tieuDe = ViewTheme.tieuDeTrang("Khách hàng");        
+        JLabel tieuDe = ViewTheme.tieuDeTrang("Khách hàng");
         JButton btnToa = new JButton("Toa thuốc");
         JButton btnThem = new JButton("Thêm khách hàng");
         ViewTheme.nutXanh(btnToa);
         ViewTheme.nutCam(btnThem);
         btnThem.addActionListener(e -> moForm(-1));
-        btnToa.addActionListener(e -> moToaChoKhach());        
+        btnToa.addActionListener(e -> moToaChoKhach());
 
         JPanel pnlDau = new JPanel(new BorderLayout());
         pnlDau.setOpaque(false);
@@ -117,7 +119,6 @@ public class KhachHangPanel extends JPanel {
         pnlDong1.setOpaque(false);
         pnlDong1.add(txtTim);
         pnlDong1.add(btnTim);
-
 
         JPanel pnlVungLoc = new JPanel(new BorderLayout());
         pnlVungLoc.setOpaque(false);
@@ -314,9 +315,14 @@ public class KhachHangPanel extends JPanel {
         if (sua) {
             cmbGioi.setSelectedItem(model.getValueAt(hang, 2));
         }
-        JTextField txtngaySinh = oForm(sua ? String.valueOf(model.getValueAt(hang, 3)) : "");        JTextField txtdiaChi = oForm(sua ? String.valueOf(model.getValueAt(hang, 6)) : "");
+        JTextField txtngaySinh = oForm(sua ? String.valueOf(model.getValueAt(hang, 3)) : "");
+        JTextField txtdiaChi = oForm(sua ? String.valueOf(model.getValueAt(hang, 6)) : "");
         JTextField txtghi = oForm(sua ? String.valueOf(model.getValueAt(hang, 8)) : "");
-        JComboBox<String> cmbChiNhanh = new JComboBox<String>(new String[]{"CN1", "Quang Thanh"});
+        JComboBox<String> cmbChiNhanh = new JComboBox<String>();
+        for (ChiNhanh chiNhanh : danhMucService.findAllChiNhanh()) {
+            String nhom = chiNhanh.getMaChiNhanh() + " - " + chiNhanh.getTenChiNhanh();
+            cmbChiNhanh.addItem(nhom);
+        }
         ViewTheme.vienHop(cmbChiNhanh);
 
         JPanel pnltrai = cotForm("Thông tin khách hàng",

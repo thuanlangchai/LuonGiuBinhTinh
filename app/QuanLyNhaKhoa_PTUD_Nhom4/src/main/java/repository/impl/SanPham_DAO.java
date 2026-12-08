@@ -49,8 +49,8 @@ public class SanPham_DAO extends AbstractDAO<SanPham> implements SanPham_IDAO {
 
     @Override
     public void update(SanPham entity) {
-        execute("UPDATE SanPham SET tenSanPham = ?, maLoai = ?, soLuong = ?, donGia = ? WHERE maSanPham = ?",
-                entity.getTenSanPham(), Refs.maLoaiSp(entity.getLoaiSanPham()), entity.getSoLuong(),
+        execute("UPDATE SanPham SET tenSanPham = ?, maLoai = ?, donGia = ? WHERE maSanPham = ?",
+                entity.getTenSanPham(), Refs.maLoaiSp(entity.getLoaiSanPham()),
                 entity.getDonGia(), entity.getMaSanPham());
     }
 

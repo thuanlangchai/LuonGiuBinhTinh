@@ -46,8 +46,16 @@ public class ChiTietXuatKho_DAO extends AbstractDAO<ChiTietXuatKho> implements C
     @Override
     public Integer add(ChiTietXuatKho entity) {
         String maPhieu = entity.getPhieuXuatKho() == null ? null : entity.getPhieuXuatKho().getMaPhieuXuat();
+        if (entity.getMaChiTiet() == null || entity.getMaChiTiet().isBlank()) {
+            entity.setMaChiTiet(maMoi());
+        }
         return execute("INSERT INTO ChiTietXuatKho(maChiTiet,maPhieuXuat,maSanPham,soLuong,donGia) VALUES(?,?,?,?,?)",
                 entity.getMaChiTiet(), maPhieu, Refs.maSp(entity.getSanPham()), entity.getSoLuong(), entity.getDonGia());
+    }
+
+    private String maMoi() {
+        long so = queryLong("SELECT ISNULL(MAX(TRY_CAST(SUBSTRING(maChiTiet, 4, 8) AS INT)), 0) FROM ChiTietXuatKho WHERE maChiTiet LIKE 'CTX%'");
+        return String.format("CTX%02d", so + 1);
     }
 
     @Override
