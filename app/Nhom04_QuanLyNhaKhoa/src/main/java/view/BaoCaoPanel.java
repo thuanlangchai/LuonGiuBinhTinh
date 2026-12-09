@@ -14,7 +14,9 @@ import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -24,6 +26,8 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.SpinnerDateModel;
+import javax.swing.JSpinner;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
@@ -46,6 +50,8 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
     private String ma = "tongquan";
     private JTable tblThuChiHienTai;
     private JTable tblHienTai;
+    private LocalDate ngayBatDau = LocalDate.of(2000, 1, 1);
+    private LocalDate ngayKetThuc = LocalDate.now();
 
     public BaoCaoPanel() {
         setOpaque(false);
@@ -82,7 +88,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         pnl.setOpaque(false);
         pnl.add(dau("Báo cáo toa thuốc", true), BorderLayout.NORTH);
         long tongTien = 0;
-        List<ToaThuocView> danhSach = ToaThuocDuLieu.tatCa();
+        List<ToaThuocView> danhSach = locToaThuoc(ToaThuocDuLieu.tatCa(), ngayBatDau, ngayKetThuc);
         Object[][] dong = new Object[Math.max(1, danhSach.size())][];
         int i = 0;
         for (ToaThuocView toaThuoc : danhSach) {
@@ -112,7 +118,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         pnlTomTat.add(oSo("Thành tiền", ViewTheme.tien(tongTien)));
         JPanel pnlTren = new JPanel(new BorderLayout(12, 0));
         pnlTren.setOpaque(false);
-        pnlTren.add(oNgay(), BorderLayout.WEST);
+        pnlTren.add(oNgay(() -> chon(ma)), BorderLayout.WEST);
         pnlTren.add(pnlTomTat, BorderLayout.CENTER);
         String[] cot = {"#", "Mã toa thuốc", "Ngày tạo", "Khách hàng", "Toa thuốc chi tiết", "Hình thức TT", "Tiền thuốc", "Chiết khấu", "Thành tiền", "Bác sĩ"};
         JPanel pnlThan = new JPanel(new BorderLayout(0, 8));
@@ -136,6 +142,9 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         List<Object[]> rows = new ArrayList<>();
         int stt = 1;
         for (PhieuThu phieuThu : baoCaoService.danhSachPhieuThu()) {
+            if (!trongKhoang(phieuThu.getNgayThu(), ngayBatDau, ngayKetThuc)) {
+                continue;
+            }
             tongThu += phieuThu.getSoTien();
             rows.add(new Object[]{
                 String.valueOf(stt++), phieuThu.getMaPhieuThu(), NgayUtil.fmt(phieuThu.getNgayThu()),
@@ -145,6 +154,9 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
             });
         }
         for (PhieuChi phieuChi : baoCaoService.danhSachPhieuChi()) {
+            if (!trongKhoang(phieuChi.getNgayChi(), ngayBatDau, ngayKetThuc)) {
+                continue;
+            }
             tongChi += phieuChi.getSoTien();
             rows.add(new Object[]{
                 String.valueOf(stt++), phieuChi.getMaPhieuChi(), NgayUtil.fmt(phieuChi.getNgayChi()),
@@ -163,7 +175,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         pnlSo.add(oSo("Tổng (Thu - chi)", ViewTheme.tien(tongThu - tongChi)));
         JPanel pnlTren = new JPanel(new BorderLayout(12, 0));
         pnlTren.setOpaque(false);
-        pnlTren.add(oNgay(), BorderLayout.WEST);
+        pnlTren.add(oNgay(() -> chon(ma)), BorderLayout.WEST);
         pnlTren.add(pnlSo, BorderLayout.CENTER);
         String[] cot = {"#", "Mã phiếu", "Ngày", "Khách hàng", "Nhà cung cấp", "Lý do",
             "Thu - Tiền mặt", "Thu - Thẻ", "Thu - Chuyển khoản", "Thu - Trả góp", "Thu - Tổng",
@@ -224,7 +236,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         }
         JPanel pnlTren = new JPanel(new BorderLayout(0, 8));
         pnlTren.setOpaque(false);
-        pnlTren.add(oNgay(), BorderLayout.NORTH);
+        pnlTren.add(oNgay(() -> {}), BorderLayout.NORTH);
         pnlTren.add(pnlThanh, BorderLayout.SOUTH);
         JPanel pnlThan = new JPanel(new BorderLayout(0, 8));
         pnlThan.setOpaque(false);
@@ -241,7 +253,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         pnl.add(dau(tieuDe, false), BorderLayout.NORTH);
         JPanel pnlThan = new JPanel(new BorderLayout(0, 8));
         pnlThan.setOpaque(false);
-        pnlThan.add(oNgay(), BorderLayout.NORTH);
+        pnlThan.add(oNgay(() -> {}), BorderLayout.NORTH);
         pnlThan.add(bang(cot, dong), BorderLayout.CENTER);
         pnlThan.add(nutIn(true), BorderLayout.SOUTH);
         pnl.add(pnlThan, BorderLayout.CENTER);
@@ -265,11 +277,62 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         return pnl;
     }
 
-    private JTextField oNgay() {
-        JTextField txtNgay = new JTextField("28/09/2026 - 28/09/2026");
-        ViewTheme.vienNhap(txtNgay);
-        txtNgay.setPreferredSize(new Dimension(220, 32));
-        return txtNgay;
+    private JPanel oNgay(Runnable khiApDung) {
+        JPanel pnl = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        pnl.setOpaque(false);
+        JSpinner spnTuNgay = boChonNgay(ngayBatDau);
+        JSpinner spnDenNgay = boChonNgay(ngayKetThuc);
+        JButton btnApDung = new JButton("Tìm");
+        ViewTheme.nutXanh(btnApDung);
+        btnApDung.addActionListener(e -> {
+            LocalDate tuNgay = layNgay(spnTuNgay);
+            LocalDate denNgay = layNgay(spnDenNgay);
+            if (tuNgay.isAfter(denNgay)) {
+                JOptionPane.showMessageDialog(this, "Ngày bắt đầu phải trước hoặc bằng ngày kết thúc.",
+                        "Khoảng ngày không hợp lệ", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            ngayBatDau = tuNgay;
+            ngayKetThuc = denNgay;
+            khiApDung.run();
+        });
+        pnl.add(new JLabel("Từ"));
+        pnl.add(spnTuNgay);
+        pnl.add(new JLabel("Đến"));
+        pnl.add(spnDenNgay);
+        pnl.add(btnApDung);
+        return pnl;
+    }
+
+    private JSpinner boChonNgay(LocalDate ngay) {
+        Date date = Date.from(ngay.atStartOfDay(ZoneId.systemDefault()).toInstant());
+        JSpinner spinner = new JSpinner(new SpinnerDateModel(date, null, null, java.util.Calendar.DAY_OF_MONTH));
+        JSpinner.DateEditor editor = new JSpinner.DateEditor(spinner, "dd/MM/yyyy");
+        spinner.setEditor(editor);
+        spinner.setPreferredSize(new Dimension(125, 32));
+        return spinner;
+    }
+
+    private LocalDate layNgay(JSpinner spinner) {
+        Date date = (Date) spinner.getValue();
+        return date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+    }
+
+    private boolean trongKhoang(LocalDate ngay, LocalDate tuNgay, LocalDate denNgay) {
+        return ngay != null && !ngay.isBefore(tuNgay) && !ngay.isAfter(denNgay);
+    }
+
+    private List<ToaThuocView> locToaThuoc(List<ToaThuocView> danhSach, LocalDate tuNgay, LocalDate denNgay) {
+        List<ToaThuocView> ketQua = new ArrayList<>();
+        for (ToaThuocView toaThuoc : danhSach) {
+            String ngayTao = toaThuoc.ngayTao;
+            LocalDate ngay = NgayUtil.parseDate(ngayTao != null && ngayTao.length() >= 10
+                    ? ngayTao.substring(0, 10) : ngayTao);
+            if (trongKhoang(ngay, tuNgay, denNgay)) {
+                ketQua.add(toaThuoc);
+            }
+        }
+        return ketQua;
     }
 
     private JPanel oSo(String nhan, String so) {

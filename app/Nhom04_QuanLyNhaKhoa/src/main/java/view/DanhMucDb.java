@@ -41,20 +41,34 @@ public final class DanhMucDb {
         }
         String id = String.valueOf(dong[0]);
         switch (maTrang) {
-            case "dichvu" -> SVC.deleteDichVu(id);
-            case "nhomdichvu" -> SVC.deleteNhomDichVu(id);
-            case "nhanvien" -> SVC.deleteNhanVien(id);
-            case "rang" -> SVC.deleteRang(id);
-            case "loairang" -> SVC.deleteLoaiRang(id);
-            case "dieutri" -> SVC.deleteDieuTri(id);
-            case "thoigian" -> SVC.deleteThoiGianLamViec(id);
-            case "loaisanpham" -> SVC.deleteLoaiSanPham(id);
-            case "thuoc" -> SVC.deleteThuoc(id);
-            case "sanpham" -> SVC.deleteSanPham(id);
-            case "chinhanh" -> SVC.deleteChiNhanh(id);
-            case "nhacungcap" -> SVC.deleteNhaCungCap(id);
-            case "nhomkhach" -> SVC.deleteNhomKhachHang(id);
-            case "donvi" -> SVC.deleteDonVi(id);
+            case "dichvu" ->
+                SVC.deleteDichVu(id);
+            case "nhomdichvu" ->
+                SVC.deleteNhomDichVu(id);
+            case "nhanvien" ->
+                SVC.deleteNhanVien(id);
+            case "rang" ->
+                SVC.deleteRang(id);
+            case "loairang" ->
+                SVC.deleteLoaiRang(id);
+            case "dieutri" ->
+                SVC.deleteDieuTri(id);
+            case "thoigian" ->
+                SVC.deleteThoiGianLamViec(id);
+            case "loaisanpham" ->
+                SVC.deleteLoaiSanPham(id);
+            case "thuoc" ->
+                SVC.deleteThuoc(id);
+            case "sanpham" ->
+                SVC.deleteSanPham(id);
+            case "chinhanh" ->
+                SVC.deleteChiNhanh(id);
+            case "nhacungcap" ->
+                SVC.deleteNhaCungCap(id);
+            case "nhomkhach" ->
+                SVC.deleteNhomKhachHang(id);
+            case "donvi" ->
+                SVC.deleteDonVi(id);
             default -> {
                 return false;
             }
@@ -207,73 +221,73 @@ public final class DanhMucDb {
             return false;
         }
     }
-    
+
     public static String sinhMaTuDong(String maDanhMuc) {
-    	
-    	String tienTo = "";
-    	int doDaiSo = 2;
-    	
-    	if (maDanhMuc == null) {
+
+        String tienTo = "";
+        int doDaiSo = 2;
+
+        if (maDanhMuc == null) {
             maDanhMuc = "";
         }
-    	
-    	switch (maDanhMuc.toLowerCase()) {
-        case "dichvu":
-            tienTo = "DV";
-            break;
-        case "nhanvien":
-            tienTo = "NV";
-            break;
-        case "thuoc":
-            tienTo = "TH";
-            break;
-        case "sanpham":
-            tienTo = "SP";
-            break;
-        case "chinhanh":
-            tienTo = "CN";
-            break;
-        case "nhacungcap":
-            tienTo = "NCC";
-            break;
-        case "rang":
-            tienTo = "R";
-            break;
-        case "loairang":
-        	tienTo = "LR";
-        	break;
-        case "loaisanpham":
-        	tienTo = "LSP";
-        	break;
-        case "nhomdichvu":
-            tienTo = "ND";
-            break;
-        case "nhomkhach":
-            tienTo = "NK";
-            break;
-        case "dieutri":
-            tienTo = "DT";
-            break;
-        case "donvi":
-            tienTo = "DV";
-            break;
-        case "thoigian":
-            tienTo = "TL";
-            break;
-        default:
-            tienTo = "ID";
-            break;
-    }
-    	
-    	int maxSo = 0;
-    	
-    	try {
-			CauHinhTrang ch = lay(maDanhMuc);
-			if(ch != null && ch.duLieu != null) {
-				for(Object[] dong : ch.duLieu) {
-					if (dong.length > 0 && dong[0] != null) {
+
+        switch (maDanhMuc.toLowerCase()) {
+            case "dichvu":
+                tienTo = "DV";
+                break;
+            case "nhanvien":
+                tienTo = "NV";
+                break;
+            case "thuoc":
+                tienTo = "TH";
+                break;
+            case "sanpham":
+                tienTo = "SP";
+                break;
+            case "chinhanh":
+                tienTo = "CN";
+                break;
+            case "nhacungcap":
+                tienTo = "NCC";
+                break;
+            case "rang":
+                tienTo = "R";
+                break;
+            case "loairang":
+                tienTo = "LR";
+                break;
+            case "loaisanpham":
+                tienTo = "LSP";
+                break;
+            case "nhomdichvu":
+                tienTo = "ND";
+                break;
+            case "nhomkhach":
+                tienTo = "NK";
+                break;
+            case "dieutri":
+                tienTo = "DT";
+                break;
+            case "donvi":
+                tienTo = "DV";
+                break;
+            case "thoigian":
+                tienTo = "TL";
+                break;
+            default:
+                tienTo = "ID";
+                break;
+        }
+
+        int maxSo = 0;
+
+        try {
+            CauHinhTrang ch = lay(maDanhMuc);
+            if (ch != null && ch.duLieu != null) {
+                for (Object[] dong : ch.duLieu) {
+                    if (dong.length > 0 && dong[0] != null) {
                         String maHienTai = dong[0].toString().trim();
-                        String phanSo = maHienTai.replaceAll("\\D+", ""); 
+                        String phanSo = maHienTai.replaceAll("\\D+", "");
                         if (!phanSo.isEmpty()) {
                             int so = Integer.parseInt(phanSo);
                             if (so > maxSo) {
@@ -281,12 +295,12 @@ public final class DanhMucDb {
                             }
                         }
                     }
-				}
-			}
-		} catch (Exception e) {
-			maxSo = 0;
-		}
-    	int maMoiSo = maxSo + 1;
+                }
+            }
+        } catch (Exception e) {
+            maxSo = 0;
+        }
+        int maMoiSo = maxSo + 1;
         return String.format("%s%0" + doDaiSo + "d", tienTo, maMoiSo);
     }
 
