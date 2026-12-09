@@ -70,7 +70,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
         if ("donthuoc".equals(ma)) {
             pnlThe.add(pnlDonThuoc(), BorderLayout.CENTER);
         } else if ("thuchi".equals(ma) || "thuchihangngay".equals(ma)) {
-            pnlThe.add(pnlThuChi("thuchihangngay".equals(ma) ? "Báo cáo thu chi hàng ngày" : "Báo cáo thu chi"), BorderLayout.CENTER);
+            pnlThe.add(pnlThuChi("thuchihangngay".equals(ma) ? "Báo cáo thu chi hàng ngày" : "Báo cáo hóa đơn"), BorderLayout.CENTER);
         } else if ("dtdichvu".equals(ma)) {
             pnlThe.add(pnlDoanhThuDichVu(), BorderLayout.CENTER);
         } else if ("dtcanhan".equals(ma)) {
@@ -387,7 +387,7 @@ public class BaoCaoPanel extends JPanel implements ActionListener{
             return "Báo cáo toa thuốc";
         }
         if ("thuchi".equals(maBaoCao)) {
-            return "Báo cáo thu chi";
+            return "Báo cáo hóa đơn";
         }
         if ("thuchihangngay".equals(maBaoCao)) {
             return "Báo cáo thu chi hàng ngày";

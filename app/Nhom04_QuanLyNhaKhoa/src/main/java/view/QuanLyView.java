@@ -152,7 +152,7 @@ public class QuanLyView extends JFrame implements DieuHuong {
             {"Phiếu chi", "phieuchi"}}));
         pnlNav.add(btnNutMenu("Báo cáo", new String[][]{
             {"Báo cáo đơn thuốc", "bc:donthuoc"},
-            {"Báo cáo thu chi", "bc:thuchi"}
+            {"Báo cáo hoá đơn", "bc:thuchi"}
         }));
         JLabel lblUser = new JLabel(tenDangNhap);
         lblUser.setForeground(Color.WHITE);
